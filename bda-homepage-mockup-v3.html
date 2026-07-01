@@ -363,8 +363,27 @@
   .search-box input{ flex:1; border:none; outline:none; background:transparent; font-size:19px; font-family:var(--ui); color:var(--ink); padding:14px 8px; }
   .search-box .go{ background:var(--terra); color:var(--cream); border:none; width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
 
+  /* ============ GRIEVANCE TRANSPARENCY ============ */
+  .griev{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+  .griev-note{ display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; color:var(--jade); background:rgba(46,122,102,.1); border:1px solid rgba(46,122,102,.3); padding:6px 13px; border-radius:999px; margin-top:24px; }
+  .griev-note .lv{ width:8px; height:8px; border-radius:50%; background:var(--jade); box-shadow:0 0 0 0 rgba(46,122,102,.4); animation:gpulse 1.8s infinite; }
+  @keyframes gpulse{ 70%{ box-shadow:0 0 0 6px rgba(46,122,102,0);} 100%{ box-shadow:0 0 0 0 rgba(46,122,102,0);} }
+  .griev-stats{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .gstat{ background:var(--cream); border:1px solid var(--line); border-radius:16px; padding:26px 24px; }
+  .gstat .gv{ font-family:var(--serif); font-weight:500; font-size:clamp(36px,4vw,50px); line-height:1; letter-spacing:-.02em; }
+  .gstat .gl{ font-size:14px; color:var(--ink-soft); margin-top:9px; font-weight:600; }
+  .gstat .gbar{ height:6px; border-radius:6px; background:var(--paper-2); margin-top:18px; overflow:hidden; }
+  .gstat .gbar span{ display:block; height:100%; border-radius:6px; }
+  .gstat.resolved .gv{ color:var(--jade); } .gstat.resolved .gbar span{ background:var(--jade); width:84%; }
+  .gstat.prog .gv{ color:var(--gold); } .gstat.prog .gbar span{ background:var(--gold); width:32%; }
+  .gstat.blocked .gv{ color:var(--terra); } .gstat.blocked .gbar span{ background:var(--terra); width:12%; }
+  .gstat.total{ background:var(--maroon); border-color:var(--maroon); }
+  .gstat.total .gv{ color:var(--cream); } .gstat.total .gl{ color:rgba(245,238,225,.82); }
+  .gstat.total .gbar{ background:rgba(245,238,225,.16); } .gstat.total .gbar span{ background:var(--gold-2); width:100%; }
+
   /* ============ RESPONSIVE ============ */
   @media (max-width:1040px){
+    .griev{ grid-template-columns:1fr; gap:36px; }
     .hero .wrap{ grid-template-columns:1fr; gap:40px; }
     .hero-art{ order:-1; }
     .intro-grid{ grid-template-columns:1fr; gap:36px; }
@@ -634,6 +653,30 @@
   </div>
 </section>
 
+<!-- ===== GRIEVANCE TRANSPARENCY ===== -->
+<section class="section" id="grievance">
+  <div class="wrap">
+    <div class="griev">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="gr_eyebrow">जन शिकायत निवारण</span>
+        <h2 class="display" style="margin-top:18px" data-i18n="gr_head">पारदर्शिता, आँकड़ों में</h2>
+        <p class="sub" data-i18n="gr_sub">हर शिकायत दर्ज, ट्रैक और समयबद्ध रूप से निस्तारित की जाती है। नीचे दिए आँकड़े हमारे निवारण डैशबोर्ड से सीधे जुड़े हैं।</p>
+        <span class="griev-note"><span class="lv"></span> <span data-i18n="gr_live">निवारण डैशबोर्ड से लाइव · अंतिम अपडेट 30 जून 2026</span></span>
+        <div style="display:flex; gap:14px; margin-top:26px; flex-wrap:wrap">
+          <a href="#" class="btn btn-primary"><span data-i18n="gr_cta1">शिकायत दर्ज करें</span> <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="bda-grievance-dashboard.html" class="btn btn-ghost"><span data-i18n="gr_cta2">निवारण डैशबोर्ड देखें</span> →</a>
+        </div>
+      </div>
+      <div class="griev-stats reveal d2">
+        <div class="gstat resolved"><div class="gv">1,240</div><div class="gl" data-i18n="gr_resolved">निस्तारित</div><div class="gbar"><span></span></div></div>
+        <div class="gstat prog"><div class="gv">132</div><div class="gl" data-i18n="gr_prog">प्रक्रियाधीन</div><div class="gbar"><span></span></div></div>
+        <div class="gstat blocked"><div class="gv">22</div><div class="gl" data-i18n="gr_blocked">लंबित / बाधित</div><div class="gbar"><span></span></div></div>
+        <div class="gstat total"><div class="gv">1,478</div><div class="gl" data-i18n="gr_total">कुल शिकायतें · औसत निस्तारण 6.4 दिन</div><div class="gbar"><span></span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== HERITAGE CHAPTER ===== -->
 <section class="chapter" id="heritage">
   <div class="wrap">
@@ -863,6 +906,16 @@ const i18n = {
   auc_desc:{hi:"क्षेत्रफल 450 वर्ग गज तक के व्यावसायिक भूखंडों हेतु ऑनलाइन ई-नीलामी आमंत्रित। पंजीकरण व बोली पूर्णतः ऑनलाइन।",en:"Online e-auction invited for commercial plots up to 450 sq. yards. Registration and bidding fully online."},
   auc_m1:{hi:"अंतिम तिथि",en:"Last Date"},auc_m2:{hi:"भूखंड संख्या",en:"No. of Plots"},auc_m3:{hi:"पंजीकरण",en:"Registration"},auc_online:{hi:"ऑनलाइन",en:"Online"},auc_cta:{hi:"नीलामी विवरण देखें",en:"View Auction Details"},
   not_eyebrow:{hi:"पारदर्शिता",en:"Transparency"},not_head:{hi:"सूचनाएं व अपडेट",en:"Notices & Updates"},all_notices:{hi:"सभी सूचनाएं →",en:"All notices →"},
+  gr_eyebrow:{hi:"जन शिकायत निवारण",en:"Grievance Redressal"},
+  gr_head:{hi:"पारदर्शिता, आँकड़ों में",en:"Transparency, in numbers"},
+  gr_sub:{hi:"हर शिकायत दर्ज, ट्रैक और समयबद्ध रूप से निस्तारित की जाती है। नीचे दिए आँकड़े हमारे निवारण डैशबोर्ड से सीधे जुड़े हैं।",en:"Every grievance is logged, tracked and resolved within a time-bound target. The figures below are synced live from our redressal dashboard."},
+  gr_live:{hi:"निवारण डैशबोर्ड से लाइव · अंतिम अपडेट 30 जून 2026",en:"Live from the redressal dashboard · updated 30 Jun 2026"},
+  gr_cta1:{hi:"शिकायत दर्ज करें",en:"File a grievance"},
+  gr_cta2:{hi:"निवारण डैशबोर्ड देखें",en:"Open redressal dashboard"},
+  gr_resolved:{hi:"निस्तारित",en:"Resolved"},
+  gr_prog:{hi:"प्रक्रियाधीन",en:"In progress"},
+  gr_blocked:{hi:"लंबित / बाधित",en:"Pending / blocked"},
+  gr_total:{hi:"कुल शिकायतें · औसत निस्तारण 6.4 दिन",en:"Total grievances · avg. resolution 6.4 days"},
   tab_press:{hi:"प्रेस विज्ञप्ति",en:"Press Releases"},tab_doc:{hi:"सरकारी दस्तावेज़",en:"Documents"},tab_tender:{hi:"टेंडर",en:"Tenders"},tab_update:{hi:"विभागीय अपडेट",en:"Dept. Updates"},
   m_jun:{hi:"जून",en:"Jun"},
   tg_committee:{hi:"समिति",en:"Committee"},tg_camp:{hi:"शिविर",en:"Camp"},tg_colony:{hi:"कॉलोनी",en:"Colony"},tg_tender:{hi:"निविदा",en:"Tender"},tg_rule:{hi:"नियम",en:"Rule"},tg_plan:{hi:"मास्टर प्लान",en:"Master Plan"},tg_appt:{hi:"नियुक्ति",en:"Appointment"},
