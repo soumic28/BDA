@@ -68,6 +68,30 @@
     .reveal{ opacity:1; transform:none; }
   }
 
+  /* ===== Accessibility: text resize (A− / A / A+) ===== */
+  body[data-fs="sm"] main > section.section, body[data-fs="sm"] footer{ zoom:0.9; }
+  body[data-fs="lg"] main > section.section, body[data-fs="lg"] footer{ zoom:1.12; }
+  body[data-fs="xl"] main > section.section, body[data-fs="xl"] footer{ zoom:1.24; }
+  .util-btn[aria-pressed="true"]{ background:var(--gold); color:#1a1207; border-color:var(--gold); }
+
+  /* ===== Accessibility: high-contrast mode ===== */
+  body.hc{
+    --bg:#000; --bg-2:#000; --bg-3:#0a0a0a; --panel:#000;
+    --text:#fff; --text-soft:#fff; --text-dim:#e8e8e8;
+    --line:rgba(255,255,255,0.55); --line-2:rgba(255,255,255,0.85);
+    --gold:#ffd23f; --gold-soft:#ffd23f; --rust:#ff8a6b; --teal:#5fe3c2;
+    background:#000;
+  }
+  body.hc .hero-scrim{ background:linear-gradient(180deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.5) 42%, rgba(0,0,0,0.92) 100%) !important; }
+  body.hc .hero-media img{ filter:brightness(0.5) contrast(1.05); }
+  body.hc .cine-overlay{ background:rgba(0,0,0,0.9) !important; }
+  body.hc .cine-bg{ filter:brightness(0.4); }
+  body.hc .btn-primary{ background:#ffd23f; color:#000; box-shadow:none; }
+  body.hc .btn-outline{ border-color:#fff; color:#fff; background:rgba(0,0,0,0.5); }
+  body.hc a:hover{ text-decoration:underline; }
+  body.hc :focus-visible{ outline:3px solid #ffd23f; outline-offset:3px; }
+  body.hc .notice-title, body.hc .frame-cap strong, body.hc .hero-title{ text-shadow:none; }
+
   /* ============ TOP BAR ============ */
   .topbar{ position:fixed; top:0; left:0; right:0; z-index:100; transition: background .4s var(--ease), backdrop-filter .4s var(--ease), box-shadow .4s var(--ease); }
   .topbar::before{ content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:1; transition:opacity .4s var(--ease);
@@ -197,11 +221,12 @@
 
   /* ============ NOTICES ============ */
   .notice-wrap{ border:1px solid var(--line); border-radius:20px; overflow:hidden; background:var(--panel); }
-  .tabs{ display:flex; gap:0; border-bottom:1px solid var(--line); overflow-x:auto; }
+  .tabs{ display:flex; gap:0; border-bottom:1px solid var(--line); overflow-x:auto; overflow-y:hidden; scrollbar-width:none; }
+  .tabs::-webkit-scrollbar{ display:none; }
   .tab-btn{ position:relative; padding:20px 26px; font-weight:700; font-size:14px; color:var(--text-dim); white-space:nowrap; background:transparent; border:none; transition:color .2s var(--ease); }
   .tab-btn:hover{ color:var(--text); }
   .tab-btn.active{ color:var(--text); }
-  .tab-btn.active::after{ content:""; position:absolute; left:26px; right:26px; bottom:-1px; height:2px; background:var(--gold); }
+  .tab-btn.active::after{ content:""; position:absolute; left:26px; right:26px; bottom:0; height:2px; background:var(--gold); }
   .tab-panel{ display:none; }
   .tab-panel.active{ display:block; }
   .notice-row{ display:flex; gap:26px; align-items:center; padding:24px 30px; border-bottom:1px solid var(--line); transition:background .2s var(--ease); }
@@ -362,7 +387,7 @@
   };
 </script>
 
-<a href="#services" class="sr-only">मुख्य सामग्री पर जाएं</a>
+<a href="#maincontent" class="sr-only">मुख्य सामग्री पर जाएं</a>
 
 <!-- ============ TOP BAR ============ -->
 <div class="topbar" id="topbar">
@@ -375,11 +400,13 @@
         <button class="lang-btn" data-lang="en" aria-pressed="false">English</button>
       </div>
       <span class="util-sep"></span>
-      <button class="util-btn" aria-label="फॉन्ट छोटा करें">A−</button>
-      <button class="util-btn" aria-label="सामान्य फॉन्ट">A</button>
-      <button class="util-btn" aria-label="फॉन्ट बड़ा करें">A+</button>
+      <div role="group" aria-label="फॉन्ट आकार" style="display:flex; gap:6px;">
+        <button class="util-btn" id="fsMinus" aria-label="फॉन्ट आकार घटाएं">A−</button>
+        <button class="util-btn" id="fsReset" aria-label="सामान्य फॉन्ट आकार">A</button>
+        <button class="util-btn" id="fsPlus" aria-label="फॉन्ट आकार बढ़ाएं">A+</button>
+      </div>
       <span class="util-sep"></span>
-      <button class="util-btn" title="उच्च कंट्रास्ट" aria-label="उच्च कंट्रास्ट">◐</button>
+      <button class="util-btn" id="hcToggle" aria-pressed="false" title="उच्च कंट्रास्ट मोड" aria-label="उच्च कंट्रास्ट मोड चालू/बंद करें">◐</button>
     </div>
   </div>
   <div class="wrap bar">
@@ -395,7 +422,7 @@
       </div>
     </a>
     <nav class="nav" aria-label="मुख्य मेन्यू">
-      <a href="#" class="active" data-i18n="nav_home">होम</a>
+      <a href="#" class="active" aria-current="page" data-i18n="nav_home">होम</a>
       <a href="#" data-i18n="nav_about">हमारे बारे में</a>
       <a href="#services" data-i18n="nav_land">भूमि का बैंक</a>
       <a href="#" data-i18n="nav_plan">नगर नियोजन</a>
@@ -415,7 +442,7 @@
   </div>
 </div>
 
-<main>
+<main id="maincontent" tabindex="-1">
 
 <!-- ============ HERO ============ -->
 <header class="hero">
@@ -948,18 +975,84 @@ document.querySelectorAll('.lang-btn').forEach(btn=>{
 });
 try{ const saved = localStorage.getItem('bda_lang'); if(saved && saved!=='hi'){ applyLang(saved); } }catch(e){}
 
-// tabs
-document.querySelectorAll('.tab-btn').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelector('.tab-panel[data-panel="'+btn.dataset.tab+'"]').classList.add('active');
+// ===== Accessibility: text size (A− / A / A+) & high-contrast =====
+(function(){
+  const LEVELS = ['sm','normal','lg','xl'];
+  function setFS(level){
+    if(level==='normal'){ document.body.removeAttribute('data-fs'); }
+    else{ document.body.setAttribute('data-fs', level); }
+    try{ localStorage.setItem('bda_fs', level); }catch(e){}
+  }
+  function step(dir){
+    const cur = document.body.getAttribute('data-fs') || 'normal';
+    let i = Math.min(LEVELS.length-1, Math.max(0, LEVELS.indexOf(cur)+dir));
+    setFS(LEVELS[i]);
+  }
+  const plus=document.getElementById('fsPlus'), minus=document.getElementById('fsMinus'), reset=document.getElementById('fsReset');
+  if(plus) plus.addEventListener('click', ()=> step(1));
+  if(minus) minus.addEventListener('click', ()=> step(-1));
+  if(reset) reset.addEventListener('click', ()=> setFS('normal'));
+
+  const hcBtn = document.getElementById('hcToggle');
+  function setHC(on){
+    document.body.classList.toggle('hc', on);
+    if(hcBtn) hcBtn.setAttribute('aria-pressed', on?'true':'false');
+    try{ localStorage.setItem('bda_hc', on?'1':'0'); }catch(e){}
+  }
+  if(hcBtn) hcBtn.addEventListener('click', ()=> setHC(!document.body.classList.contains('hc')));
+
+  try{
+    const savedFS = localStorage.getItem('bda_fs'); if(savedFS) setFS(savedFS);
+    if(localStorage.getItem('bda_hc')==='1') setHC(true);
+  }catch(e){}
+})();
+
+// ===== Tabs (ARIA tablist + keyboard arrows) =====
+(function(){
+  const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+  const panels = Array.from(document.querySelectorAll('.tab-panel'));
+  tabs.forEach(btn=>{
+    const key = btn.dataset.tab;
+    const panel = document.querySelector('.tab-panel[data-panel="'+key+'"]');
+    const isActive = btn.classList.contains('active');
+    btn.setAttribute('role','tab'); btn.id='tab-'+key;
+    btn.setAttribute('aria-controls','panel-'+key);
+    btn.setAttribute('aria-selected', isActive?'true':'false');
+    btn.setAttribute('tabindex', isActive?'0':'-1');
+    if(panel){ panel.setAttribute('role','tabpanel'); panel.id='panel-'+key;
+      panel.setAttribute('aria-labelledby','tab-'+key); panel.setAttribute('tabindex','0');
+      panel.setAttribute('aria-hidden', isActive?'false':'true'); }
   });
-});
-// faq
-document.querySelectorAll('.faq-q').forEach(q=>{
-  q.addEventListener('click', ()=> q.parentElement.classList.toggle('open'));
+  function activate(btn, focus){
+    tabs.forEach(b=>{ b.classList.remove('active'); b.setAttribute('aria-selected','false'); b.setAttribute('tabindex','-1'); });
+    panels.forEach(p=>{ p.classList.remove('active'); p.setAttribute('aria-hidden','true'); });
+    btn.classList.add('active'); btn.setAttribute('aria-selected','true'); btn.setAttribute('tabindex','0');
+    const panel = document.querySelector('.tab-panel[data-panel="'+btn.dataset.tab+'"]');
+    if(panel){ panel.classList.add('active'); panel.setAttribute('aria-hidden','false'); }
+    if(focus) btn.focus();
+  }
+  tabs.forEach((btn,i)=>{
+    btn.addEventListener('click', ()=> activate(btn,false));
+    btn.addEventListener('keydown', (e)=>{
+      let idx=null;
+      if(e.key==='ArrowRight'||e.key==='ArrowDown') idx=(i+1)%tabs.length;
+      else if(e.key==='ArrowLeft'||e.key==='ArrowUp') idx=(i-1+tabs.length)%tabs.length;
+      else if(e.key==='Home') idx=0; else if(e.key==='End') idx=tabs.length-1;
+      if(idx!==null){ e.preventDefault(); activate(tabs[idx], true); }
+    });
+  });
+})();
+
+// ===== FAQ accordion (ARIA) =====
+document.querySelectorAll('.faq-q').forEach((q,i)=>{
+  const item = q.parentElement;
+  const panel = item.querySelector('.faq-a');
+  q.setAttribute('aria-expanded', item.classList.contains('open')?'true':'false');
+  if(panel){ panel.id = panel.id || ('faq-a-'+i); q.setAttribute('aria-controls', panel.id); }
+  q.addEventListener('click', ()=>{
+    const open = item.classList.toggle('open');
+    q.setAttribute('aria-expanded', open?'true':'false');
+  });
 });
 // mobile nav
 const hamburger = document.getElementById('hamburger');
