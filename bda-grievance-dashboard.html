@@ -609,7 +609,7 @@ function renderTable(){
   else tb.innerHTML=slice.map(g=>`
     <tr data-id="${g.id}">
       <td><span class="gid">${g.id}</span></td>
-      <td><div class="subj deva">${g.subj}<small>Filed ${g.filed}</small></div></td>
+      <td><div class="subj deva">${g.subj}<small>Filed ${g.filed}${g.source==='portal'?' &middot; <b style=\'color:var(--primary-d)\'>via portal</b>':''}</small></div></td>
       <td><div class="cell-citizen"><b class="deva">${g.citizen}</b><span>${g.phone}</span></div></td>
       <td>${g.cat}</td><td>${g.ward}</td>
       <td>${g.officer?`<span class="officer"><span class="oav">${g.officer}</span>${g.officerName}</span>`:`<span class="officer un">Unassigned</span>`}</td>
@@ -770,6 +770,28 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeDrawer(); cl
 
 /* ===== init ===== */
 renderKPIs(); renderDonut(); renderTrend('30'); renderChips(); renderTable();
+
+/* ===== ingest citizen-submitted grievances from the public portal (shared localStorage) ===== */
+(function(){
+  function load(){ try{ return JSON.parse(localStorage.getItem('bda_portal_grievances')||'[]'); }catch(e){ return []; } }
+  function ingest(list, live){
+    var added=0;
+    (list||[]).forEach(function(r){
+      if(!r||!r.id) return;
+      if(G.some(function(g){ return g.id===r.id; })) return;
+      r.officer=r.officer||null; r.officerName=r.officerName||null; r.prio=r.prio||'med';
+      r.status=r.status||'new'; r.sla=r.sla||{t:'7d left',k:'ok'};
+      r.ts=(typeof r.ts==='number')?r.ts:31; r.source='portal';
+      G.unshift(r); AGG.new++; added++;
+    });
+    if(added){ renderKPIs(); renderDonut(); renderChips(); renderTable();
+      if(live){ filterStatus='new'; page=1; renderChips(); renderTable();
+        toast(added+' new grievance'+(added>1?'s':'')+' received from the public portal.'); } }
+    return added;
+  }
+  ingest(load(), false);
+  window.addEventListener('storage', function(e){ if(e.key==='bda_portal_grievances') ingest(load(), true); });
+})();
 </script>
 </body>
 </html>
