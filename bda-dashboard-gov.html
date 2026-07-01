@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BDA · Grievance Console (Gov)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef2f7;
+    --surface:#ffffff;
+    --surface-2:#f4f7fb;
+    --ink:#12212f;
+    --ink-2:#374a5c;
+    --muted:#5f6f7e;
+    --muted-2:#93a4b4;
+    --line:#dde5ee;
+    --line-2:#ccd8e4;
+    /* official navy + saffron */
+    --primary:#0b3d6b;
+    --primary-d:#082e52;
+    --primary-tint:#e4edf6;
+    --saffron:#d9611c;
+    --saffron-t:#fbeadf;
+    --new:#2563eb;      --new-t:#e7effe;
+    --prog:#c9741a;     --prog-t:#fbeeda;
+    --resolved:#128070; --resolved-t:#e0f2ee;
+    --esc:#6d28d9;      --esc-t:#efe9fd;
+    --blocked:#c62828;  --blocked-t:#fdeaea;
+    --radius:10px;
+    --shadow:0 1px 2px rgba(11,45,82,.05), 0 6px 18px -12px rgba(11,45,82,.2);
+    --shadow-lg:0 24px 60px -24px rgba(11,45,82,.4);
+    --ui:'Noto Sans','Noto Sans Devanagari',system-ui,sans-serif;
+    --deva:'Noto Sans Devanagari','Noto Sans',sans-serif;
+    --serif:'Noto Sans','Noto Sans Devanagari',sans-serif;
+    --sidebar:248px;
+    --ribbon:linear-gradient(90deg,#ff9933 0 33.33%,#ffffff 33.33% 66.66%,#138808 66.66% 100%);
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; height:100%; }
+  body{ background:var(--bg); color:var(--ink); font-family:var(--ui); font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased; border-top:4px solid transparent; border-image:var(--ribbon) 1; }
+  a{ color:inherit; text-decoration:none; }
+  button{ font-family:inherit; cursor:pointer; }
+  h1,h2,h3,h4{ margin:0; font-weight:700; }
+  :focus-visible{ outline:2px solid var(--primary); outline-offset:2px; border-radius:4px; }
+  ::selection{ background:var(--primary); color:#fff; }
+  .deva{ font-family:var(--deva); }
+
+  .app{ display:grid; grid-template-columns:var(--sidebar) 1fr; min-height:100vh; }
+
+  /* ============ SIDEBAR ============ */
+  .sidebar{ background:var(--surface); border-right:1px solid var(--line); display:flex; flex-direction:column; position:sticky; top:0; height:100vh; }
+  .brand{ display:flex; align-items:center; gap:11px; padding:18px 20px; border-bottom:1px solid var(--line); }
+  .brand .logo{ width:38px; height:38px; border-radius:10px; background:linear-gradient(150deg,var(--primary),var(--saffron)); display:flex; align-items:center; justify-content:center; color:#fff; flex-shrink:0; box-shadow:0 6px 16px -6px var(--primary); }
+  .brand .bt{ line-height:1.15; }
+  .brand .bt b{ font-size:14.5px; font-weight:700; letter-spacing:-.01em; }
+  .brand .bt span{ display:block; font-size:11px; color:var(--muted); font-weight:500; }
+  .nav-sec{ padding:14px 12px 6px; }
+  .nav-sec .lbl{ font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted-2); padding:0 10px 8px; }
+  .nav-item{ display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:9px; color:var(--ink-2); font-weight:500; font-size:13.5px; margin-bottom:2px; position:relative; transition:background .15s,color .15s; width:100%; text-align:left; background:transparent; border:none; }
+  .nav-item:hover{ background:var(--surface-2); color:var(--ink); }
+  .nav-item.active{ background:var(--primary-tint); color:var(--primary-d); font-weight:600; }
+  .nav-item .ic{ width:18px; height:18px; flex-shrink:0; color:currentColor; opacity:.85; }
+  .nav-item .badge{ margin-left:auto; font-size:11px; font-weight:700; background:var(--surface-2); color:var(--muted); padding:1px 8px; border-radius:999px; }
+  .nav-item.active .badge{ background:#fff; color:var(--primary-d); }
+  .nav-item.warn .badge{ background:var(--esc-t); color:var(--esc); }
+  .side-foot{ margin-top:auto; padding:12px; border-top:1px solid var(--line); }
+  .back-site{ display:flex; align-items:center; gap:10px; padding:10px 11px; border-radius:9px; background:var(--surface-2); border:1px solid var(--line); font-size:13px; font-weight:600; color:var(--ink-2); }
+  .back-site:hover{ border-color:var(--primary); color:var(--primary-d); }
+  .user{ display:flex; align-items:center; gap:10px; padding:10px 6px 2px; }
+  .user .av{ width:34px; height:34px; border-radius:50%; background:linear-gradient(150deg,var(--primary-d),#c0397a); color:#fff; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  .user .um{ line-height:1.2; min-width:0; }
+  .user .um b{ font-size:13px; }
+  .user .um span{ display:block; font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  /* ============ MAIN ============ */
+  .main{ min-width:0; display:flex; flex-direction:column; }
+  .topbar{ position:sticky; top:0; z-index:30; background:rgba(255,255,255,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); display:flex; align-items:center; gap:16px; padding:13px 26px; }
+  .hamb{ display:none; width:38px; height:38px; border-radius:9px; border:1px solid var(--line-2); background:#fff; align-items:center; justify-content:center; color:var(--ink-2); }
+  .page-title h1{ font-size:19px; letter-spacing:-.01em; }
+  .page-title p{ margin:1px 0 0; font-size:12.5px; color:var(--muted); }
+  .top-actions{ margin-left:auto; display:flex; align-items:center; gap:10px; }
+  .search{ display:flex; align-items:center; gap:8px; background:var(--surface-2); border:1px solid var(--line-2); border-radius:9px; padding:8px 12px; width:260px; }
+  .search input{ border:none; outline:none; background:transparent; font-size:13px; width:100%; font-family:inherit; color:var(--ink); }
+  .search svg{ color:var(--muted-2); flex-shrink:0; }
+  .icon-btn{ width:38px; height:38px; border-radius:9px; border:1px solid var(--line-2); background:#fff; color:var(--ink-2); display:flex; align-items:center; justify-content:center; position:relative; }
+  .icon-btn:hover{ border-color:var(--primary); color:var(--primary); }
+  .icon-btn .dot{ position:absolute; top:8px; right:9px; width:7px; height:7px; border-radius:50%; background:var(--blocked); border:1.5px solid #fff; }
+  .btn{ display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:13.5px; padding:9px 16px; border-radius:9px; border:none; transition:.15s; }
+  .btn-primary{ background:var(--primary); color:#fff; box-shadow:0 8px 20px -8px var(--primary); }
+  .btn-primary:hover{ background:var(--primary-d); }
+  .btn-ghost{ background:#fff; border:1px solid var(--line-2); color:var(--ink-2); }
+  .btn-ghost:hover{ border-color:var(--primary); color:var(--primary); }
+  .btn-saffron{ background:var(--saffron); color:#fff; }
+  .btn-saffron:hover{ background:#c56a08; }
+
+  .content{ padding:24px 26px 40px; }
+
+  /* meta row */
+  .meta-row{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
+  .seg{ display:inline-flex; background:var(--surface); border:1px solid var(--line-2); border-radius:9px; padding:3px; }
+  .seg button{ border:none; background:transparent; padding:6px 13px; border-radius:7px; font-size:12.5px; font-weight:600; color:var(--muted); }
+  .seg button.active{ background:var(--primary-tint); color:var(--primary-d); }
+  .live-pill{ margin-left:auto; display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:600; color:var(--muted); background:var(--surface); border:1px solid var(--line-2); border-radius:999px; padding:5px 13px; }
+  .live-pill .lv{ width:8px; height:8px; border-radius:50%; background:var(--resolved); box-shadow:0 0 0 0 rgba(22,163,74,.4); animation:live 1.8s infinite; }
+  @keyframes live{ 70%{ box-shadow:0 0 0 6px rgba(22,163,74,0);} 100%{box-shadow:0 0 0 0 rgba(22,163,74,0);} }
+
+  /* KPI cards */
+  .kpis{ display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-bottom:20px; }
+  .kpi{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px 17px; box-shadow:var(--shadow); }
+  .kpi .kh{ display:flex; align-items:center; justify-content:space-between; }
+  .kpi .kt{ font-size:12.5px; color:var(--muted); font-weight:500; }
+  .kpi .ki{ width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center; }
+  .kpi .kv{ font-size:27px; font-weight:800; letter-spacing:-.02em; margin-top:12px; line-height:1; }
+  .kpi .kd{ margin-top:9px; font-size:11.5px; font-weight:600; display:inline-flex; align-items:center; gap:5px; }
+  .kd.up{ color:var(--resolved); } .kd.down{ color:var(--blocked); } .kd.flat{ color:var(--muted); }
+  .kd .chip{ background:var(--surface-2); color:var(--muted); font-weight:600; padding:1px 7px; border-radius:6px; }
+
+  /* charts row */
+  .grid-2{ display:grid; grid-template-columns:1.35fr 1fr; gap:16px; margin-bottom:20px; }
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+  .card-h{ display:flex; align-items:center; justify-content:space-between; padding:16px 18px; border-bottom:1px solid var(--line); position:relative; }
+  .card-h h3{ font-size:14.5px; }
+  .card-h .sub{ font-size:12px; color:var(--muted); margin-top:2px; }
+  .legend-dot{ width:9px; height:9px; border-radius:3px; display:inline-block; }
+
+  .trend-wrap{ position:relative; }
+  .trend-legend{ display:flex; gap:18px; font-size:12px; color:var(--muted); font-weight:500; }
+
+  /* donut */
+  .donut-wrap{ display:flex; align-items:center; gap:22px; }
+  .donut{ position:relative; flex-shrink:0; }
+  .donut .center{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .donut .center b{ font-size:24px; font-weight:800; letter-spacing:-.02em; }
+  .donut .center span{ font-size:11px; color:var(--muted); }
+  .donut-legend{ flex:1; display:grid; gap:9px; }
+  .dl-row{ display:flex; align-items:center; gap:9px; font-size:12.5px; }
+  .dl-row .nm{ color:var(--ink-2); font-weight:500; }
+  .dl-row .ct{ margin-left:auto; font-weight:700; }
+  .dl-row .pc{ color:var(--muted-2); font-size:11px; width:38px; text-align:right; }
+
+  /* category bars */
+  .cat-row{ display:grid; grid-template-columns:130px 1fr 46px; align-items:center; gap:12px; margin-bottom:13px; font-size:12.5px; }
+  .cat-row:last-child{ margin-bottom:0; }
+  .cat-row .cn{ color:var(--ink-2); font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .bar{ height:9px; border-radius:6px; background:var(--surface-2); overflow:hidden; }
+  .bar span{ display:block; height:100%; border-radius:6px; background:linear-gradient(90deg,var(--primary),var(--saffron)); }
+  .cat-row .cc{ text-align:right; font-weight:700; color:var(--ink); }
+
+  /* SLA mini */
+  .sla-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .sla{ text-align:center; padding:14px 8px; border:1px solid var(--line); border-radius:10px; }
+  .sla b{ font-size:22px; font-weight:800; display:block; }
+  .sla span{ font-size:11.5px; color:var(--muted); }
+
+  /* ============ TABLE ============ */
+  .table-tools{ display:flex; align-items:center; gap:10px; padding:14px 18px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .chips{ display:flex; gap:6px; flex-wrap:wrap; }
+  .chip-f{ border:1px solid var(--line-2); background:#fff; color:var(--muted); border-radius:999px; padding:6px 13px; font-size:12.5px; font-weight:600; display:inline-flex; align-items:center; gap:7px; }
+  .chip-f:hover{ border-color:var(--primary); color:var(--primary); }
+  .chip-f.active{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  .chip-f .n{ font-size:11px; opacity:.75; }
+  .tbl-search{ margin-left:auto; display:flex; align-items:center; gap:8px; background:var(--surface-2); border:1px solid var(--line-2); border-radius:9px; padding:7px 11px; }
+  .tbl-search input{ border:none; outline:none; background:transparent; font-size:12.5px; width:170px; font-family:inherit; }
+  .tbl-wrap{ overflow-x:auto; }
+  table{ width:100%; border-collapse:collapse; }
+  thead th{ text-align:left; font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); padding:12px 18px; border-bottom:1px solid var(--line); white-space:nowrap; background:var(--surface-2); }
+  tbody td{ padding:13px 18px; border-bottom:1px solid var(--line); font-size:13px; vertical-align:middle; }
+  tbody tr{ cursor:pointer; transition:background .12s; }
+  tbody tr:hover{ background:var(--surface-2); }
+  tbody tr:last-child td{ border-bottom:none; }
+  .gid{ font-weight:700; color:var(--primary-d); font-size:12.5px; white-space:nowrap; }
+  .subj{ font-weight:500; color:var(--ink); max-width:280px; }
+  .subj small{ display:block; color:var(--muted); font-weight:400; font-size:11.5px; margin-top:1px; }
+  .cell-citizen{ white-space:nowrap; }
+  .cell-citizen b{ font-weight:600; font-size:12.5px; }
+  .cell-citizen span{ display:block; color:var(--muted); font-size:11px; }
+  .tag{ display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:999px; white-space:nowrap; }
+  .tag .d{ width:6px; height:6px; border-radius:50%; }
+  .st-new{ background:var(--new-t); color:var(--new); } .st-new .d{ background:var(--new); }
+  .st-prog{ background:var(--prog-t); color:var(--prog); } .st-prog .d{ background:var(--prog); }
+  .st-resolved{ background:var(--resolved-t); color:var(--resolved); } .st-resolved .d{ background:var(--resolved); }
+  .st-esc{ background:var(--esc-t); color:var(--esc); } .st-esc .d{ background:var(--esc); }
+  .st-blocked{ background:var(--blocked-t); color:var(--blocked); } .st-blocked .d{ background:var(--blocked); }
+  .prio{ font-size:11.5px; font-weight:700; display:inline-flex; align-items:center; gap:5px; }
+  .prio.high{ color:var(--blocked); } .prio.med{ color:var(--prog); } .prio.low{ color:var(--muted); }
+  .prio .b{ width:5px; height:14px; border-radius:2px; background:currentColor; }
+  .sla-cell{ font-size:12px; font-weight:600; white-space:nowrap; }
+  .sla-cell.ok{ color:var(--muted); } .sla-cell.warn{ color:var(--prog); } .sla-cell.over{ color:var(--blocked); }
+  .officer{ display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
+  .officer .oav{ width:24px; height:24px; border-radius:50%; background:var(--primary-tint); color:var(--primary-d); font-size:10.5px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .officer.un{ color:var(--muted); font-style:italic; font-size:12px; }
+  .tbl-foot{ display:flex; align-items:center; justify-content:space-between; padding:13px 18px; font-size:12.5px; color:var(--muted); flex-wrap:wrap; gap:10px; }
+  .pager{ display:flex; gap:6px; }
+  .pager button{ min-width:32px; height:32px; border:1px solid var(--line-2); background:#fff; border-radius:8px; font-size:12.5px; font-weight:600; color:var(--ink-2); }
+  .pager button:hover:not(:disabled){ border-color:var(--primary); color:var(--primary); }
+  .pager button.active{ background:var(--primary); color:#fff; border-color:var(--primary); }
+  .pager button:disabled{ opacity:.4; cursor:not-allowed; }
+  .empty{ text-align:center; padding:46px 20px; color:var(--muted); }
+
+  /* ============ FLOATING MENU / NOTIF ============ */
+  .menu{ position:fixed; z-index:120; background:#fff; border:1px solid var(--line-2); border-radius:11px; box-shadow:var(--shadow-lg); padding:6px; min-width:190px; opacity:0; visibility:hidden; transform:translateY(-6px); transition:.15s; }
+  .menu.open{ opacity:1; visibility:visible; transform:none; }
+  .menu button{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:transparent; border:none; padding:9px 11px; border-radius:8px; font-size:13px; font-weight:500; color:var(--ink-2); }
+  .menu button:hover{ background:var(--surface-2); }
+  .menu button.sel{ color:var(--primary-d); font-weight:700; }
+  .menu button .tick{ margin-left:auto; color:var(--primary); display:none; }
+  .menu button.sel .tick{ display:block; }
+  .notif{ position:fixed; z-index:120; width:320px; background:#fff; border:1px solid var(--line-2); border-radius:13px; box-shadow:var(--shadow-lg); opacity:0; visibility:hidden; transform:translateY(-6px); transition:.15s; overflow:hidden; }
+  .notif.open{ opacity:1; visibility:visible; transform:none; }
+  .notif .nh{ display:flex; align-items:center; justify-content:space-between; padding:13px 15px; border-bottom:1px solid var(--line); font-weight:700; font-size:13.5px; }
+  .notif .nh button{ background:none; border:none; color:var(--primary); font-size:12px; font-weight:600; }
+  .notif-item{ display:flex; gap:11px; padding:12px 15px; border-bottom:1px solid var(--line); }
+  .notif-item:last-child{ border-bottom:none; }
+  .notif-item .ni{ width:32px; height:32px; border-radius:8px; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+  .notif-item .nt{ font-size:12.5px; color:var(--ink); font-weight:500; line-height:1.4; }
+  .notif-item .nm{ font-size:11px; color:var(--muted); margin-top:2px; }
+
+  /* ============ DRAWER ============ */
+  .scrim{ position:fixed; inset:0; background:rgba(36,25,35,.42); backdrop-filter:blur(2px); opacity:0; visibility:hidden; transition:.25s; z-index:60; }
+  .scrim.open{ opacity:1; visibility:visible; }
+  .drawer{ position:fixed; top:0; right:0; height:100vh; width:min(460px,94vw); background:var(--surface); box-shadow:var(--shadow-lg); transform:translateX(100%); transition:transform .3s cubic-bezier(.22,.61,.36,1); z-index:61; display:flex; flex-direction:column; }
+  .drawer.open{ transform:none; }
+  .dr-head{ padding:18px 20px; border-bottom:1px solid var(--line); display:flex; align-items:flex-start; gap:12px; }
+  .dr-head .x{ margin-left:auto; width:34px; height:34px; border-radius:9px; border:1px solid var(--line-2); background:#fff; color:var(--muted); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .dr-head .gid{ font-size:12px; }
+  .dr-head h2{ font-size:17px; margin-top:6px; letter-spacing:-.01em; line-height:1.3; }
+  .dr-body{ padding:20px; overflow-y:auto; flex:1; }
+  .dr-meta{ display:grid; grid-template-columns:1fr 1fr; gap:14px 18px; margin-bottom:22px; }
+  .dr-meta .k{ font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted-2); font-weight:700; }
+  .dr-meta .v{ font-size:13.5px; font-weight:600; margin-top:3px; }
+  .dr-sec-t{ font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted-2); font-weight:700; margin:0 0 12px; }
+  .desc-box{ background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:14px; font-size:13px; color:var(--ink-2); line-height:1.6; margin-bottom:24px; }
+  .timeline{ position:relative; padding-left:26px; margin-bottom:8px; }
+  .timeline::before{ content:""; position:absolute; left:8px; top:4px; bottom:4px; width:2px; background:var(--line-2); }
+  .tl-item{ position:relative; padding-bottom:18px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item .dot{ position:absolute; left:-26px; top:1px; width:18px; height:18px; border-radius:50%; background:#fff; border:2px solid var(--line-2); display:flex; align-items:center; justify-content:center; }
+  .tl-item.done .dot{ border-color:var(--resolved); background:var(--resolved); }
+  .tl-item.current .dot{ border-color:var(--prog); box-shadow:0 0 0 4px var(--prog-t); }
+  .tl-item .tt{ font-size:13px; font-weight:600; }
+  .tl-item .tm{ font-size:11.5px; color:var(--muted); margin-top:1px; }
+  .dr-foot{ padding:14px 20px; border-top:1px solid var(--line); display:flex; gap:10px; background:var(--surface); }
+  .dr-foot .btn{ flex:1; justify-content:center; }
+
+  /* ============ MODAL ============ */
+  .modal-scrim{ position:fixed; inset:0; background:rgba(36,25,35,.5); backdrop-filter:blur(3px); display:flex; align-items:center; justify-content:center; padding:24px; opacity:0; visibility:hidden; transition:.22s; z-index:100; }
+  .modal-scrim.open{ opacity:1; visibility:visible; }
+  .modal{ width:min(560px,100%); background:#fff; border-radius:16px; box-shadow:var(--shadow-lg); transform:translateY(12px) scale(.98); transition:.22s; max-height:90vh; overflow:auto; }
+  .modal-scrim.open .modal{ transform:none; }
+  .modal-h{ display:flex; align-items:center; gap:12px; padding:20px 22px; border-bottom:1px solid var(--line); }
+  .modal-h .mi{ width:40px; height:40px; border-radius:11px; background:var(--primary-tint); color:var(--primary-d); display:flex; align-items:center; justify-content:center; }
+  .modal-h h2{ font-size:17px; } .modal-h p{ margin:2px 0 0; font-size:12.5px; color:var(--muted); }
+  .modal-h .x{ margin-left:auto; width:34px; height:34px; border-radius:9px; border:1px solid var(--line-2); background:#fff; color:var(--muted); }
+  .modal-b{ padding:22px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .field{ display:flex; flex-direction:column; gap:6px; }
+  .field.full{ grid-column:1 / -1; }
+  .field label{ font-size:12px; font-weight:600; color:var(--ink-2); }
+  .field input, .field select, .field textarea{ font-family:inherit; font-size:13.5px; padding:10px 12px; border:1px solid var(--line-2); border-radius:9px; background:var(--surface-2); color:var(--ink); outline:none; }
+  .field input:focus, .field select:focus, .field textarea:focus{ border-color:var(--primary); background:#fff; }
+  .field textarea{ resize:vertical; min-height:74px; }
+  .modal-f{ padding:16px 22px; border-top:1px solid var(--line); display:flex; justify-content:flex-end; gap:10px; }
+
+  /* toast */
+  .toast{ position:fixed; left:50%; bottom:24px; transform:translate(-50%,14px); z-index:200; display:flex; align-items:center; gap:11px; background:var(--ink); color:#fff; border-radius:11px; padding:12px 16px; font-size:13px; font-weight:500; box-shadow:var(--shadow-lg); opacity:0; visibility:hidden; transition:.25s; max-width:90vw; }
+  .toast.show{ opacity:1; visibility:visible; transform:translate(-50%,0); }
+  .toast .ok{ color:#4ade80; display:flex; }
+
+  /* responsive */
+  @media (max-width:1180px){ .kpis{ grid-template-columns:repeat(3,1fr); } .grid-2{ grid-template-columns:1fr; } }
+  @media (max-width:900px){
+    .app{ grid-template-columns:1fr; }
+    .sidebar{ position:fixed; left:0; top:0; z-index:70; width:var(--sidebar); transform:translateX(-100%); transition:transform .25s; }
+    .sidebar.open{ transform:none; box-shadow:var(--shadow-lg); }
+    .hamb{ display:flex; }
+    .search{ display:none; }
+  }
+  @media (max-width:680px){ .kpis{ grid-template-columns:repeat(2,1fr); } .meta-row .live-pill{ display:none; } .page-title p{ display:none; } .modal-b{ grid-template-columns:1fr; } }
+
+  /* ===== gov overrides ===== */
+  .user .av{ background:linear-gradient(150deg,var(--primary),var(--saffron)); }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7z"/></svg></span>
+      <div class="bt"><b>BDA · GRS</b><span>Grievance Console</span></div>
+    </div>
+
+    <div class="nav-sec">
+      <div class="lbl">Workspace</div>
+      <button class="nav-item active" data-view="Overview">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Overview
+      </button>
+      <button class="nav-item" data-view="All Grievances">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        Grievances <span class="badge" id="badgeAll">216</span>
+      </button>
+      <button class="nav-item" data-view="Assigned to me">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        Assigned to me
+      </button>
+      <button class="nav-item warn" data-view="Escalations">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4M12 17h.01M10.3 4.3l-7 12A2 2 0 005 19h14a2 2 0 001.7-3l-7-12a2 2 0 00-3.4 0z"/></svg>
+        Escalations <span class="badge" id="badgeEsc">26</span>
+      </button>
+    </div>
+    <div class="nav-sec">
+      <div class="lbl">Insights</div>
+      <button class="nav-item" data-view="Reports & SLA">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+        Reports & SLA
+      </button>
+      <button class="nav-item" data-view="Wards & Zones">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Wards & Zones
+      </button>
+      <button class="nav-item" data-view="Settings">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-2.7 1.1V21a2 2 0 11-4 0v-.1A1.6 1.6 0 007 19.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.6 1.6 0 00-1.1-2.7H3a2 2 0 110-4h.1A1.6 1.6 0 004.7 7l-.1-.1a2 2 0 112.8-2.8l.1.1a1.6 1.6 0 002.7-1.1V3a2 2 0 114 0v.1A1.6 1.6 0 0017 4.7l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 001.1 2.7h.1a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg>
+        Settings
+      </button>
+    </div>
+
+    <div class="side-foot">
+      <a class="back-site" href="bda-homepage-mockup-v2.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Back to BDA website
+      </a>
+      <div class="user">
+        <span class="av">RK</span>
+        <div class="um"><b>Ramesh Kumar</b><span>Grievance Officer · Zone-2</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <header class="topbar">
+      <button class="hamb" id="hamb" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <div class="page-title">
+        <h1 id="pageTitle">Grievance Overview</h1>
+        <p>Public grievance redressal · Bharatpur Development Authority</p>
+      </div>
+      <div class="top-actions">
+        <div class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="search" placeholder="Search grievance ID, citizen…" id="globalSearch">
+        </div>
+        <button class="icon-btn" id="bellBtn" aria-label="Notifications"><span class="dot" id="bellDot"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg></button>
+        <button class="btn btn-primary" id="newBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg> New grievance</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="meta-row">
+        <div class="seg" id="rangeSeg" role="tablist" aria-label="Range">
+          <button class="active" data-r="30">Last 30 days</button>
+          <button data-r="q">Quarter</button>
+          <button data-r="y">Year</button>
+        </div>
+        <button class="btn btn-ghost" id="exportBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg> Export CSV</button>
+        <span class="live-pill"><span class="lv"></span> Live · synced to public portal</span>
+      </div>
+
+      <div class="kpis" id="kpis"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-h">
+            <div><h3>Received vs Resolved</h3><div class="sub" id="trendSub">Weekly, last 8 weeks</div></div>
+            <div class="trend-legend"><span><span class="legend-dot" style="background:var(--saffron)"></span> Received</span> <span><span class="legend-dot" style="background:var(--resolved)"></span> Resolved</span></div>
+          </div>
+          <div class="card-b trend-wrap" id="trend" style="padding:18px"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div><h3>Status breakdown</h3><div class="sub">All open + closed</div></div></div>
+          <div class="card-b" style="padding:18px">
+            <div class="donut-wrap">
+              <div class="donut" id="donut"></div>
+              <div class="donut-legend" id="donutLegend"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-h"><div><h3>Grievances by category</h3><div class="sub">Where citizens need us most</div></div></div>
+          <div class="card-b" id="catBars" style="padding:18px"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div><h3>SLA performance</h3><div class="sub">Resolution against 7-day target</div></div></div>
+          <div class="card-b" style="padding:18px">
+            <div class="sla-grid">
+              <div class="sla"><b style="color:var(--resolved)">83.9%</b><span>Within SLA</span></div>
+              <div class="sla"><b style="color:var(--saffron)">6.4d</b><span>Avg. resolution</span></div>
+              <div class="sla"><b style="color:var(--blocked)" id="slaBreached">22</b><span>SLA breached</span></div>
+            </div>
+            <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--line);">
+              <div style="font-size:12.5px; color:var(--muted); margin-bottom:6px; display:flex; justify-content:space-between"><span>Citizen satisfaction</span><b style="color:var(--ink)">4.3 / 5</b></div>
+              <div class="bar" style="height:10px"><span style="width:86%; background:linear-gradient(90deg,var(--saffron),var(--resolved))"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ TABLE ============ -->
+      <div class="card" id="tableCard">
+        <div class="card-h"><div><h3>Grievance queue</h3><div class="sub" id="tblCount">—</div></div>
+          <button class="btn btn-ghost" id="sortBtn" style="padding:7px 12px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M6 12h12M9 18h6"/></svg> Sort</button>
+        </div>
+        <div class="table-tools">
+          <div class="chips" id="statusChips"></div>
+          <div class="tbl-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input type="search" placeholder="Filter this list…" id="tableSearch">
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Subject</th><th>Citizen</th><th>Category</th><th>Ward</th><th>Assigned</th><th>Priority</th><th>SLA</th><th>Status</th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+        <div class="tbl-foot">
+          <span id="foot">—</span>
+          <div class="pager" id="pager"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- floating sort menu -->
+<div class="menu" id="sortMenu">
+  <button data-sort="new" class="sel">Newest first <span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></span></button>
+  <button data-sort="old">Oldest first <span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></span></button>
+  <button data-sort="prio">Priority (high → low) <span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></span></button>
+  <button data-sort="sla">SLA (overdue first) <span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></span></button>
+</div>
+
+<!-- notifications -->
+<div class="notif" id="notifPanel">
+  <div class="nh">Notifications <button id="notifClear">Mark all read</button></div>
+  <div class="notif-item"><span class="ni" style="background:var(--blocked-t);color:var(--blocked)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 4.3l-7 12A2 2 0 005 19h14a2 2 0 001.7-3l-7-12a2 2 0 00-3.4 0z"/></svg></span><div><div class="nt">BDA-GRS-2041 breached its SLA (overdue 3 days)</div><div class="nm">Water & Drainage · Ward 07 · 2h ago</div></div></div>
+  <div class="notif-item"><span class="ni" style="background:var(--new-t);color:var(--new)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span><div><div class="nt">2 new grievances awaiting triage</div><div class="nm">Filed via public portal · 5h ago</div></div></div>
+  <div class="notif-item"><span class="ni" style="background:var(--resolved-t);color:var(--resolved)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg></span><div><div class="nt">BDA-GRS-2016 marked resolved by Anil Kumar</div><div class="nm">Water & Drainage · yesterday</div></div></div>
+</div>
+
+<!-- drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Grievance detail"></aside>
+
+<!-- new grievance modal -->
+<div class="modal-scrim" id="modalScrim">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="New grievance">
+    <div class="modal-h">
+      <span class="mi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+      <div><h2>Register a grievance</h2><p>Logs a new ticket into the redressal queue</p></div>
+      <button class="x" id="modalX" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <form id="grievForm">
+      <div class="modal-b">
+        <div class="field full"><label>Subject *</label><input required name="subj" placeholder="Brief summary of the grievance"></div>
+        <div class="field"><label>Citizen name *</label><input required name="citizen" placeholder="Full name"></div>
+        <div class="field"><label>Mobile *</label><input required name="phone" placeholder="98290 xxxxx"></div>
+        <div class="field"><label>Category</label><select name="cat"><option>Land Allotment</option><option>Water & Drainage</option><option>Roads & Infra</option><option>Building Plan</option><option>Payments / Dues</option><option>Other</option></select></div>
+        <div class="field"><label>Ward / Zone</label><select name="ward"><option>Ward 03</option><option>Ward 05</option><option>Ward 07</option><option>Ward 09</option><option>Ward 11</option><option>Ward 12</option><option>Ward 14</option><option>Ward 15</option></select></div>
+        <div class="field"><label>Priority</label><select name="prio"><option value="low">Low</option><option value="med" selected>Medium</option><option value="high">High</option></select></div>
+        <div class="field"><label>SLA target</label><select name="sla"><option value="7">7 days (standard)</option><option value="3">3 days (urgent)</option><option value="15">15 days (survey)</option></select></div>
+        <div class="field full"><label>Description</label><textarea name="desc" placeholder="Details of the complaint…"></textarea></div>
+      </div>
+      <div class="modal-f">
+        <button type="button" class="btn btn-ghost" id="modalCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Register grievance</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+/* ===== aggregate figures (mirrors the public BDA website widget) ===== */
+const AGG = { new:58, prog:132, resolved:1240, esc:26, blocked:22 };
+const total = ()=> AGG.new+AGG.prog+AGG.resolved+AGG.esc+AGG.blocked;
+const STATUS = {
+  new:      {label:'New',         cls:'st-new',      color:'#2563eb'},
+  prog:     {label:'In Progress', cls:'st-prog',     color:'#dd7a06'},
+  resolved: {label:'Resolved',    cls:'st-resolved', color:'#16a34a'},
+  esc:      {label:'Escalated',   cls:'st-esc',      color:'#7c3aed'},
+  blocked:  {label:'Blocked',     cls:'st-blocked',  color:'#dc2626'}
+};
+const nf = n => n.toLocaleString('en-IN');
+
+/* ===== KPIs ===== */
+function renderKPIs(){
+  const defs = [
+    {t:'Total grievances', v:nf(total()), d:'+6.2%', dir:'up', note:'vs last month', ic:'M8 6h13M8 12h13M8 18h13', bg:'var(--primary-tint)', c:'var(--primary)'},
+    {t:'In progress', v:AGG.prog, d:'active now', dir:'flat', note:'', ic:'M12 6v6l4 2', bg:'var(--prog-t)', c:'var(--prog)'},
+    {t:'Resolved', v:nf(AGG.resolved), d:Math.round(AGG.resolved/total()*100*10)/10+'%', dir:'up', note:'resolution rate', ic:'M20 6L9 17l-5-5', bg:'var(--resolved-t)', c:'var(--resolved)'},
+    {t:'New (unassigned)', v:AGG.new, d:'needs triage', dir:'flat', note:'', ic:'M12 5v14M5 12h14', bg:'var(--new-t)', c:'var(--new)'},
+    {t:'SLA breached', v:AGG.blocked, d:'overdue', dir:'down', note:'', ic:'M12 9v4M12 17h.01M10.3 4.3l-7 12A2 2 0 005 19h14a2 2 0 001.7-3l-7-12a2 2 0 00-3.4 0z', bg:'var(--blocked-t)', c:'var(--blocked)'}
+  ];
+  document.getElementById('kpis').innerHTML = defs.map(k=>`
+    <div class="kpi">
+      <div class="kh"><span class="kt">${k.t}</span>
+        <span class="ki" style="background:${k.bg};color:${k.c}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${k.ic}"/></svg></span></div>
+      <div class="kv">${k.v}</div>
+      <div class="kd ${k.dir}">${k.dir==='up'?'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>':k.dir==='down'?'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 7l10 10M17 17H8M17 17V8"/></svg>':''}${k.d} ${k.note?`<span class="chip">${k.note}</span>`:''}</div>
+    </div>`).join('');
+  document.getElementById('slaBreached').textContent = AGG.blocked;
+  document.getElementById('badgeAll').textContent = AGG.new+AGG.prog+AGG.esc+AGG.blocked;
+  document.getElementById('badgeEsc').textContent = AGG.esc;
+}
+
+/* ===== donut ===== */
+function renderDonut(){
+  const segs=[['resolved',AGG.resolved],['prog',AGG.prog],['new',AGG.new],['esc',AGG.esc],['blocked',AGG.blocked]];
+  const T=total(), R=54, C=2*Math.PI*R; let off=0, circles='';
+  segs.forEach(([k,v])=>{ const len=v/T*C;
+    circles+=`<circle cx="70" cy="70" r="${R}" fill="none" stroke="${STATUS[k].color}" stroke-width="16" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`; off+=len; });
+  document.getElementById('donut').innerHTML=`<svg width="140" height="140" viewBox="0 0 140 140">${circles}</svg><div class="center"><b>${nf(T)}</b><span>total</span></div>`;
+  document.getElementById('donutLegend').innerHTML=segs.map(([k,v])=>`
+    <div class="dl-row"><span class="legend-dot" style="background:${STATUS[k].color}"></span><span class="nm">${STATUS[k].label}</span><span class="ct">${nf(v)}</span><span class="pc">${Math.round(v/T*100)}%</span></div>`).join('');
+}
+
+/* ===== trend (range-aware) ===== */
+const TRENDS = {
+  '30':{sub:'Weekly, last 8 weeks', r:[210,198,240,225,268,252,289,276], s:[188,205,212,230,241,248,262,271]},
+  'q' :{sub:'Monthly, last 6 months', r:[520,610,640,705,760,812], s:[470,560,600,668,712,768]},
+  'y' :{sub:'Quarterly, last 4 quarters', r:[1420,1680,1890,2110], s:[1290,1540,1760,1980]}
+};
+function renderTrend(range){
+  const D=TRENDS[range]||TRENDS['30']; document.getElementById('trendSub').textContent=D.sub;
+  const W=560,H=180,pad=8, max=Math.max(...D.r)*1.08, min=Math.min(...D.s)*0.85;
+  const x=i=>pad+i*((W-2*pad)/(D.r.length-1)), y=v=>H-pad-((v-min)/(max-min))*(H-2*pad);
+  const path=a=>a.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
+  const area=`${path(D.s)} L${x(D.s.length-1)} ${H-pad} L${x(0)} ${H-pad} Z`;
+  document.getElementById('trend').innerHTML=`
+    <svg viewBox="0 0 ${W} ${H}" width="100%" height="180" preserveAspectRatio="none">
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16a34a" stop-opacity=".16"/><stop offset="1" stop-color="#16a34a" stop-opacity="0"/></linearGradient></defs>
+      ${[0,.25,.5,.75,1].map(f=>`<line x1="${pad}" y1="${pad+f*(H-2*pad)}" x2="${W-pad}" y2="${pad+f*(H-2*pad)}" stroke="#efe7ed" stroke-width="1"/>`).join('')}
+      <path d="${area}" fill="url(#g1)"/>
+      <path d="${path(D.r)}" fill="none" stroke="#e07b0a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="${path(D.s)}" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      ${D.r.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="#fff" stroke="#e07b0a" stroke-width="2"/>`).join('')}
+      ${D.s.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="#fff" stroke="#16a34a" stroke-width="2"/>`).join('')}
+    </svg>`;
+}
+
+/* ===== category bars ===== */
+(function(){
+  const cats=[['Land Allotment',512],['Water & Drainage',318],['Roads & Infra',264],['Building Plan',196],['Payments / Dues',118],['Other',70]];
+  const max=Math.max(...cats.map(c=>c[1]));
+  document.getElementById('catBars').innerHTML=cats.map(([n,v])=>`
+    <div class="cat-row"><span class="cn">${n}</span><span class="bar"><span style="width:${(v/max*100).toFixed(0)}%"></span></span><span class="cc">${v}</span></div>`).join('');
+})();
+
+/* ===== grievance sample data ===== */
+let idSeq = 2044;
+const G = [
+  {id:'BDA-GRS-2043', subj:'सेक्टर-9 में आवंटित भूखंड का कब्ज़ा नहीं मिला', cat:'Land Allotment', ward:'Ward 12', citizen:'सुनीता देवी', phone:'98290 xxxxx', officer:'AK', officerName:'Anil Kumar', prio:'high', status:'prog', filed:'23 Jun 2026', ts:23, sla:{t:'2d left', k:'warn'}, desc:'आवेदिका को Girish Vihar योजना में भूखंड आवंटित हुआ किंतु मौके पर कब्ज़ा नहीं दिया गया। सीमांकन लंबित है।'},
+  {id:'BDA-GRS-2041', subj:'Vishnu Nagar Phase-2 में जलभराव, नाली निर्माण अधूरा', cat:'Water & Drainage', ward:'Ward 07', citizen:'मोहन लाल', phone:'94140 xxxxx', officer:'PS', officerName:'Priya Sharma', prio:'high', status:'esc', filed:'22 Jun 2026', ts:22, sla:{t:'Overdue 3d', k:'over'}, desc:'बरसात में कॉलोनी की मुख्य सड़क पर जलभराव। नाली निर्माण का कार्य ठेकेदार द्वारा रोक दिया गया है।'},
+  {id:'BDA-GRS-2038', subj:'बकाया राशि की रसीद पोर्टल पर नहीं दिख रही', cat:'Payments / Dues', ward:'Ward 03', citizen:'Rakesh Meena', phone:'99280 xxxxx', officer:null, officerName:null, prio:'low', status:'new', filed:'22 Jun 2026', ts:21.9, sla:{t:'6d left', k:'ok'}, desc:'ऑनलाइन किस्त भुगतान के बाद रसीद जनरेट नहीं हुई। लेन-देन आईडी उपलब्ध है।'},
+  {id:'BDA-GRS-2035', subj:'भवन मानचित्र स्वीकृति में विलंब — 40 दिन से लंबित', cat:'Building Plan', ward:'Ward 15', citizen:'फ़रीदा बानो', phone:'90013 xxxxx', officer:'RK', officerName:'Ramesh Kumar', prio:'med', status:'prog', filed:'19 Jun 2026', ts:19, sla:{t:'1d left', k:'warn'}, desc:'आवासीय भवन मानचित्र स्वीकृति हेतु आवेदन लंबित। शुल्क जमा हो चुका है।'},
+  {id:'BDA-GRS-2031', subj:'सड़क पर स्ट्रीट लाइट खराब, अंधेरे में दुर्घटना का भय', cat:'Roads & Infra', ward:'Ward 09', citizen:'Dinesh Gupta', phone:'98870 xxxxx', officer:'AK', officerName:'Anil Kumar', prio:'med', status:'resolved', filed:'15 Jun 2026', ts:15, sla:{t:'Closed', k:'ok'}, desc:'कॉलोनी की मुख्य सड़क पर 6 स्ट्रीट लाइट बंद। शिकायत विद्युत शाखा को अग्रेषित।'},
+  {id:'BDA-GRS-2028', subj:'खसरा विवरण में नाम की त्रुटि सुधार हेतु', cat:'Land Allotment', ward:'Ward 12', citizen:'Kavita Jain', phone:'94620 xxxxx', officer:'PS', officerName:'Priya Sharma', prio:'low', status:'resolved', filed:'14 Jun 2026', ts:14, sla:{t:'Closed', k:'ok'}, desc:'खसरा दस्तावेज़ में आवेदिका के नाम की वर्तनी अशुद्ध। सुधार कर अद्यतन किया गया।'},
+  {id:'BDA-GRS-2024', subj:'ई-नीलामी पंजीकरण शुल्क दो बार कट गया', cat:'Payments / Dues', ward:'Ward 05', citizen:'Imran Khan', phone:'99820 xxxxx', officer:null, officerName:null, prio:'high', status:'blocked', filed:'12 Jun 2026', ts:12, sla:{t:'Overdue 5d', k:'over'}, desc:'सेक्टर-9 ई-नीलामी पंजीकरण में शुल्क दो बार डेबिट हुआ। रिफंड बैंक से लंबित — भुगतान गेटवे पर रुका।'},
+  {id:'BDA-GRS-2019', subj:'पार्क की भूमि पर अतिक्रमण की शिकायत', cat:'Other', ward:'Ward 11', citizen:'नरेश यादव', phone:'90244 xxxxx', officer:'RK', officerName:'Ramesh Kumar', prio:'med', status:'prog', filed:'11 Jun 2026', ts:11, sla:{t:'3d left', k:'ok'}, desc:'आवंटित सार्वजनिक पार्क भूमि पर अस्थायी अतिक्रमण। स्थल निरीक्षण निर्धारित।'},
+  {id:'BDA-GRS-2016', subj:'जल निकासी लाइन क्षतिग्रस्त, सीवर ओवरफ्लो', cat:'Water & Drainage', ward:'Ward 07', citizen:'Sana Sheikh', phone:'98291 xxxxx', officer:'AK', officerName:'Anil Kumar', prio:'high', status:'resolved', filed:'10 Jun 2026', ts:10, sla:{t:'Closed', k:'ok'}, desc:'मुख्य सीवर लाइन क्षतिग्रस्त होने से ओवरफ्लो। मरम्मत कार्य पूर्ण।'},
+  {id:'BDA-GRS-2012', subj:'आवंटन पत्र में क्षेत्रफल भिन्न अंकित', cat:'Land Allotment', ward:'Ward 14', citizen:'Vikram Singh', phone:'94131 xxxxx', officer:'PS', officerName:'Priya Sharma', prio:'med', status:'new', filed:'09 Jun 2026', ts:9, sla:{t:'5d left', k:'ok'}, desc:'डिजिटल आवंटन पत्र में भूखंड क्षेत्रफल आवेदन से भिन्न। सत्यापन अनुरोध।'}
+];
+
+/* ===== table state ===== */
+let filterStatus='all', officerFilter=null, tableQuery='', sortMode='new', page=1;
+const PAGE=6;
+const prioRank={high:3,med:2,low:1}, slaRank={over:3,warn:2,ok:1};
+function statusChip(s){ return `<span class="tag ${STATUS[s].cls}"><span class="d"></span>${STATUS[s].label}</span>`; }
+
+function getFiltered(){
+  let rows=G.filter(g=> (filterStatus==='all'||g.status===filterStatus)
+    && (!officerFilter || g.officer===officerFilter)
+    && (g.id+g.subj+g.citizen+g.cat+g.ward).toLowerCase().includes(tableQuery.toLowerCase()));
+  rows.sort((a,b)=>{
+    if(sortMode==='new') return b.ts-a.ts;
+    if(sortMode==='old') return a.ts-b.ts;
+    if(sortMode==='prio') return prioRank[b.prio]-prioRank[a.prio] || b.ts-a.ts;
+    if(sortMode==='sla') return slaRank[b.sla.k]-slaRank[a.sla.k] || b.ts-a.ts;
+    return 0;
+  });
+  return rows;
+}
+function renderChips(){
+  const counts={all:G.length}; Object.keys(STATUS).forEach(k=> counts[k]=G.filter(g=>g.status===k).length);
+  const order=['all','new','prog','resolved','esc','blocked'];
+  document.getElementById('statusChips').innerHTML=order.map(s=>`
+    <button class="chip-f ${filterStatus===s?'active':''}" data-s="${s}">${s==='all'?'All':STATUS[s].label} <span class="n">${counts[s]}</span></button>`).join('');
+  document.querySelectorAll('.chip-f').forEach(b=> b.onclick=()=>{ filterStatus=b.dataset.s; page=1; renderChips(); renderTable(); });
+}
+function renderTable(){
+  const rows=getFiltered(), pages=Math.max(1,Math.ceil(rows.length/PAGE));
+  if(page>pages) page=pages;
+  const slice=rows.slice((page-1)*PAGE, page*PAGE);
+  const tb=document.getElementById('tbody');
+  if(!slice.length){ tb.innerHTML=`<tr><td colspan="9"><div class="empty">No grievances match this filter.</div></td></tr>`; }
+  else tb.innerHTML=slice.map(g=>`
+    <tr data-id="${g.id}">
+      <td><span class="gid">${g.id}</span></td>
+      <td><div class="subj deva">${g.subj}<small>Filed ${g.filed}</small></div></td>
+      <td><div class="cell-citizen"><b class="deva">${g.citizen}</b><span>${g.phone}</span></div></td>
+      <td>${g.cat}</td><td>${g.ward}</td>
+      <td>${g.officer?`<span class="officer"><span class="oav">${g.officer}</span>${g.officerName}</span>`:`<span class="officer un">Unassigned</span>`}</td>
+      <td><span class="prio ${g.prio}"><span class="b"></span>${g.prio==='high'?'High':g.prio==='med'?'Medium':'Low'}</span></td>
+      <td><span class="sla-cell ${g.sla.k}">${g.sla.t}</span></td>
+      <td>${statusChip(g.status)}</td>
+    </tr>`).join('');
+  document.getElementById('tblCount').textContent=`${rows.length} of ${G.length} shown · sorted by ${({new:'newest',old:'oldest',prio:'priority',sla:'SLA'})[sortMode]}`;
+  document.getElementById('foot').textContent=`Page ${page} of ${pages} · ${nf(total())} total grievances on record`;
+  // pager
+  let pb=`<button ${page===1?'disabled':''} data-p="prev" aria-label="Prev">‹</button>`;
+  for(let i=1;i<=pages;i++) pb+=`<button class="${i===page?'active':''}" data-p="${i}">${i}</button>`;
+  pb+=`<button ${page===pages?'disabled':''} data-p="next" aria-label="Next">›</button>`;
+  document.getElementById('pager').innerHTML=pb;
+  document.querySelectorAll('#pager button').forEach(b=> b.onclick=()=>{ const p=b.dataset.p;
+    if(p==='prev'&&page>1)page--; else if(p==='next'&&page<pages)page++; else if(p!=='prev'&&p!=='next')page=+p; renderTable(); });
+  document.querySelectorAll('#tbody tr[data-id]').forEach(tr=> tr.onclick=()=> openDrawer(tr.dataset.id));
+}
+document.getElementById('tableSearch').addEventListener('input',e=>{ tableQuery=e.target.value; page=1; renderTable(); });
+document.getElementById('globalSearch').addEventListener('input',e=>{ tableQuery=e.target.value; document.getElementById('tableSearch').value=e.target.value; page=1; renderTable(); document.getElementById('tableCard').scrollIntoView({behavior:'smooth'}); });
+
+/* ===== drawer ===== */
+const scrim=document.getElementById('scrim'), drawer=document.getElementById('drawer');
+function timelineFor(g){
+  const b=[{t:'Grievance filed', m:g.filed+' · via public portal', s:'done'},{t:'Auto-acknowledged', m:'Ticket '+g.id+' generated', s:'done'}];
+  if(g.officer) b.push({t:'Assigned to '+g.officerName, m:g.ward+' · '+g.cat, s:'done'});
+  if(g.status==='prog') b.push({t:'Under processing', m:'Officer working on resolution', s:'current'});
+  if(g.status==='esc') b.push({t:'Escalated to Zonal Officer', m:'SLA breached — priority raised', s:'current'});
+  if(g.status==='blocked') b.push({t:'Blocked — external dependency', m:'Awaiting bank / 3rd-party action', s:'current'});
+  if(g.status==='new') b.push({t:'Awaiting triage', m:'Pending officer assignment', s:'current'});
+  if(g.status==='resolved') b.push({t:'Resolved & closed', m:'Citizen notified · feedback requested', s:'done'});
+  return b;
+}
+let activeId=null;
+function openDrawer(id){
+  const g=G.find(x=>x.id===id); if(!g) return; activeId=id;
+  drawer.innerHTML=`
+    <div class="dr-head"><div><span class="gid">${g.id}</span><h2 class="deva">${g.subj}</h2></div>
+      <button class="x" id="drX" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="dr-body">
+      <div style="margin-bottom:18px">${statusChip(g.status)} <span class="prio ${g.prio}" style="margin-left:8px"><span class="b"></span>${g.prio==='high'?'High':g.prio==='med'?'Medium':'Low'} priority</span></div>
+      <div class="dr-meta">
+        <div><div class="k">Citizen</div><div class="v deva">${g.citizen}</div></div>
+        <div><div class="k">Contact</div><div class="v">${g.phone}</div></div>
+        <div><div class="k">Category</div><div class="v">${g.cat}</div></div>
+        <div><div class="k">Ward / Zone</div><div class="v">${g.ward}</div></div>
+        <div><div class="k">Assigned to</div><div class="v">${g.officerName||'<span style="color:var(--muted)">Unassigned</span>'}</div></div>
+        <div><div class="k">SLA</div><div class="v" style="color:${g.sla.k==='over'?'var(--blocked)':g.sla.k==='warn'?'var(--prog)':'var(--ink)'}">${g.sla.t}</div></div>
+      </div>
+      <div class="dr-sec-t">Description</div><div class="desc-box deva">${g.desc}</div>
+      <div class="dr-sec-t">Activity timeline</div>
+      <div class="timeline">${timelineFor(g).map(e=>`<div class="tl-item ${e.s}"><span class="dot">${e.s==='done'?'<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>':''}</span><div class="tt">${e.t}</div><div class="tm">${e.m}</div></div>`).join('')}</div>
+    </div>
+    <div class="dr-foot">
+      ${g.status==='new'?'<button class="btn btn-ghost" data-act="assign">Assign to me</button>':''}
+      ${g.status!=='resolved'?'<button class="btn btn-ghost" data-act="escalate">Escalate</button><button class="btn btn-primary" data-act="resolve">Mark resolved</button>':'<button class="btn btn-ghost" data-act="reopen">Reopen</button>'}
+    </div>`;
+  drawer.classList.add('open'); scrim.classList.add('open');
+  document.getElementById('drX').onclick=closeDrawer;
+  drawer.querySelectorAll('[data-act]').forEach(b=> b.onclick=()=> doAction(g, b.dataset.act));
+}
+function closeDrawer(){ drawer.classList.remove('open'); scrim.classList.remove('open'); activeId=null; }
+scrim.onclick=closeDrawer;
+
+function moveAgg(from,to){ if(AGG[from]!==undefined) AGG[from]=Math.max(0,AGG[from]-1); if(AGG[to]!==undefined) AGG[to]++; }
+function doAction(g, act){
+  const prev=g.status;
+  if(act==='assign'){ g.officer='RK'; g.officerName='Ramesh Kumar (you)'; toast('Grievance '+g.id+' assigned to you.'); }
+  else if(act==='escalate'){ g.status='esc'; g.sla={t:'Escalated',k:'over'}; moveAgg(prev,'esc'); toast(g.id+' escalated to Zonal Officer.'); }
+  else if(act==='resolve'){ g.status='resolved'; g.sla={t:'Closed',k:'ok'}; moveAgg(prev,'resolved'); toast(g.id+' marked resolved · citizen notified.'); }
+  else if(act==='reopen'){ g.status='prog'; g.sla={t:'Reopened',k:'warn'}; moveAgg(prev,'prog'); toast(g.id+' reopened.'); }
+  renderKPIs(); renderDonut(); renderChips(); renderTable(); openDrawer(g.id);
+}
+
+/* ===== floating menus ===== */
+function placeMenu(el, anchor, align){ const r=anchor.getBoundingClientRect();
+  el.style.top=(r.bottom+8)+'px';
+  if(align==='right'){ el.style.left='auto'; el.style.right=(window.innerWidth-r.right)+'px'; }
+  else { el.style.right='auto'; el.style.left=r.left+'px'; }
+}
+const sortMenu=document.getElementById('sortMenu'), sortBtn=document.getElementById('sortBtn');
+sortBtn.onclick=e=>{ e.stopPropagation(); const open=sortMenu.classList.contains('open'); closeFloaters(); if(!open){ placeMenu(sortMenu,sortBtn,'right'); sortMenu.classList.add('open'); } };
+sortMenu.querySelectorAll('button').forEach(b=> b.onclick=()=>{ sortMode=b.dataset.sort;
+  sortMenu.querySelectorAll('button').forEach(x=>x.classList.toggle('sel', x===b)); sortMenu.classList.remove('open'); page=1; renderTable(); });
+
+const notifPanel=document.getElementById('notifPanel'), bellBtn=document.getElementById('bellBtn');
+bellBtn.onclick=e=>{ e.stopPropagation(); const open=notifPanel.classList.contains('open'); closeFloaters(); if(!open){ placeMenu(notifPanel,bellBtn,'right'); notifPanel.classList.add('open'); } };
+document.getElementById('notifClear').onclick=()=>{ document.getElementById('bellDot').style.display='none'; notifPanel.classList.remove('open'); toast('All notifications marked read.'); };
+function closeFloaters(){ sortMenu.classList.remove('open'); notifPanel.classList.remove('open'); }
+document.addEventListener('click',()=> closeFloaters());
+sortMenu.addEventListener('click',e=>e.stopPropagation()); notifPanel.addEventListener('click',e=>e.stopPropagation());
+
+/* ===== range segmented ===== */
+document.querySelectorAll('#rangeSeg button').forEach(b=> b.onclick=()=>{
+  document.querySelectorAll('#rangeSeg button').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+  renderTrend(b.dataset.r); toast('Range: '+b.textContent.trim());
+});
+
+/* ===== export CSV ===== */
+document.getElementById('exportBtn').onclick=()=>{
+  const rows=getFiltered();
+  const head=['ID','Subject','Citizen','Phone','Category','Ward','Officer','Priority','SLA','Status','Filed'];
+  const esc=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const lines=[head.join(',')].concat(rows.map(g=>[g.id,g.subj,g.citizen,g.phone,g.cat,g.ward,g.officerName||'Unassigned',g.prio,g.sla.t,STATUS[g.status].label,g.filed].map(esc).join(',')));
+  const blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bda-grievances.csv'; a.click(); URL.revokeObjectURL(a.href);
+  toast('Exported '+rows.length+' grievances to CSV.');
+};
+
+/* ===== nav view switching (functional filters) ===== */
+document.querySelectorAll('.nav-item').forEach(n=> n.onclick=()=>{
+  document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active')); n.classList.add('active');
+  const v=n.dataset.view; document.getElementById('pageTitle').textContent = v==='Overview'?'Grievance Overview':v;
+  officerFilter=null; filterStatus='all'; page=1;
+  if(v==='Overview'){ window.scrollTo({top:0,behavior:'smooth'}); }
+  else if(v==='All Grievances'){ document.getElementById('tableCard').scrollIntoView({behavior:'smooth'}); }
+  else if(v==='Assigned to me'){ officerFilter='RK'; document.getElementById('tableCard').scrollIntoView({behavior:'smooth'}); }
+  else if(v==='Escalations'){ filterStatus='esc'; document.getElementById('tableCard').scrollIntoView({behavior:'smooth'}); }
+  else if(v==='Reports & SLA'){ document.querySelector('.grid-2').scrollIntoView({behavior:'smooth'}); }
+  else if(v==='Wards & Zones'){ toast('Ward/zone breakdown — demo view.'); }
+  else if(v==='Settings'){ toast('Settings — demo view.'); }
+  renderChips(); renderTable();
+  if(window.innerWidth<=900) document.getElementById('sidebar').classList.remove('open');
+});
+
+/* ===== mobile sidebar ===== */
+document.getElementById('hamb').onclick=e=>{ e.stopPropagation(); document.getElementById('sidebar').classList.toggle('open'); };
+
+/* ===== new grievance modal ===== */
+const modalScrim=document.getElementById('modalScrim');
+function openModal(){ modalScrim.classList.add('open'); setTimeout(()=>document.querySelector('#grievForm input')?.focus(),80); }
+function closeModal(){ modalScrim.classList.remove('open'); }
+document.getElementById('newBtn').onclick=openModal;
+document.getElementById('modalX').onclick=closeModal;
+document.getElementById('modalCancel').onclick=closeModal;
+modalScrim.addEventListener('click',e=>{ if(e.target===modalScrim) closeModal(); });
+document.getElementById('grievForm').addEventListener('submit',e=>{
+  e.preventDefault(); const f=new FormData(e.target);
+  const g={ id:'BDA-GRS-'+(idSeq++), subj:f.get('subj'), cat:f.get('cat'), ward:f.get('ward'),
+    citizen:f.get('citizen'), phone:f.get('phone'), officer:null, officerName:null, prio:f.get('prio'),
+    status:'new', filed:'30 Jun 2026', ts:30, sla:{t:f.get('sla')+'d left', k:'ok'}, desc:f.get('desc')||'—' };
+  G.unshift(g); AGG.new++; e.target.reset(); closeModal();
+  filterStatus='new'; page=1; renderKPIs(); renderDonut(); renderChips(); renderTable();
+  document.getElementById('tableCard').scrollIntoView({behavior:'smooth'});
+  toast('Grievance '+g.id+' registered into the queue.');
+});
+
+/* ===== toast ===== */
+let tEl, tTimer;
+function toast(msg){
+  if(!tEl){ tEl=document.createElement('div'); tEl.className='toast';
+    tEl.innerHTML='<span class="ok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></span><span class="tm"></span>';
+    document.body.appendChild(tEl); }
+  tEl.querySelector('.tm').textContent=msg; tEl.classList.add('show');
+  clearTimeout(tTimer); tTimer=setTimeout(()=>tEl.classList.remove('show'),3200);
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeDrawer(); closeModal(); closeFloaters(); } });
+
+/* ===== init ===== */
+renderKPIs(); renderDonut(); renderTrend('30'); renderChips(); renderTable();
+</script>
+</body>
+</html>

@@ -721,6 +721,45 @@
 
 </main>
 
+<style>
+@media (max-width:1000px){ #grievance .griev-wrap{ grid-template-columns:1fr; gap:34px; } }
+@media (max-width:520px){ #grievance .griev-stats{ grid-template-columns:1fr; } }
+</style>
+<!-- ===== GRIEVANCE TRANSPARENCY ===== -->
+<section class="section alt" id="grievance">
+  <div class="wrap">
+    <div class="griev-wrap" style="display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;">
+      <div>
+        <div class="sec-title"><h2 data-i18n="gr_head">पारदर्शिता, आँकड़ों में</h2></div>
+        <p style="color:var(--ink-soft); font-size:15.5px; max-width:46ch; margin:0;" data-i18n="gr_sub">हर शिकायत दर्ज, ट्रैक और समयबद्ध रूप से निस्तारित की जाती है। नीचे दिए आँकड़े हमारे निवारण डैशबोर्ड से सीधे जुड़े हैं।</p>
+        <span style="display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; color:var(--green); background:#e4f3ef; border:1px solid #bfe3da; padding:5px 12px; border-radius:999px; margin-top:16px;"><span style="width:8px; height:8px; border-radius:50%; background:var(--green);"></span> <span data-i18n="gr_live">निवारण डैशबोर्ड से लाइव · अंतिम अपडेट 30 जून 2026</span></span>
+        <div style="display:flex; gap:12px; margin-top:22px; flex-wrap:wrap;">
+          <a href="#" class="btn btn-primary" data-i18n="gr_cta1">शिकायत दर्ज करें</a>
+          <a href="bda-dashboard-gov.html" class="btn btn-outline"><span data-i18n="gr_cta2">निवारण डैशबोर्ड देखें</span> →</a>
+        </div>
+      </div>
+      <div class="griev-stats" style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div style="background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--green); border-radius:8px; padding:22px; box-shadow:var(--shadow);">
+          <div style="font-size:40px; font-weight:800; line-height:1; color:var(--green);">1,240</div>
+          <div style="font-size:13.5px; color:var(--ink-soft); margin-top:8px; font-weight:600;" data-i18n="gr_resolved">निस्तारित</div>
+        </div>
+        <div style="background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--saffron); border-radius:8px; padding:22px; box-shadow:var(--shadow);">
+          <div style="font-size:40px; font-weight:800; line-height:1; color:var(--saffron);">132</div>
+          <div style="font-size:13.5px; color:var(--ink-soft); margin-top:8px; font-weight:600;" data-i18n="gr_prog">प्रक्रियाधीन</div>
+        </div>
+        <div style="background:var(--panel); border:1px solid var(--line); border-top:3px solid #c62828; border-radius:8px; padding:22px; box-shadow:var(--shadow);">
+          <div style="font-size:40px; font-weight:800; line-height:1; color:#c62828;">22</div>
+          <div style="font-size:13.5px; color:var(--ink-soft); margin-top:8px; font-weight:600;" data-i18n="gr_blocked">लंबित / बाधित</div>
+        </div>
+        <div style="background:var(--navy); border:1px solid var(--navy); border-radius:8px; padding:22px; box-shadow:var(--shadow);">
+          <div style="font-size:40px; font-weight:800; line-height:1; color:#fff;">1,478</div>
+          <div style="font-size:13.5px; color:#c3d4e6; margin-top:8px; font-weight:600;" data-i18n="gr_total">कुल शिकायतें · औसत निस्तारण 6.4 दिन</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== FOOTER ===== -->
 <footer>
   <div class="wrap foot-main">
@@ -788,6 +827,16 @@
 
 <script>
 const i18n = {
+  gr_head:{hi:"पारदर्शिता, आँकड़ों में",en:"Transparency, in numbers"},
+  gr_sub:{hi:"हर शिकायत दर्ज, ट्रैक और समयबद्ध रूप से निस्तारित की जाती है। नीचे दिए आँकड़े हमारे निवारण डैशबोर्ड से सीधे जुड़े हैं।",en:"Every grievance is logged, tracked and resolved within a time-bound target. The figures below are synced live from our redressal dashboard."},
+  gr_live:{hi:"निवारण डैशबोर्ड से लाइव · अंतिम अपडेट 30 जून 2026",en:"Live from the redressal dashboard · updated 30 Jun 2026"},
+  gr_cta1:{hi:"शिकायत दर्ज करें",en:"File a grievance"},
+  gr_cta2:{hi:"निवारण डैशबोर्ड देखें",en:"Open redressal dashboard"},
+  gr_resolved:{hi:"निस्तारित",en:"Resolved"},
+  gr_prog:{hi:"प्रक्रियाधीन",en:"In progress"},
+  gr_blocked:{hi:"लंबित / बाधित",en:"Pending / blocked"},
+  gr_total:{hi:"कुल शिकायतें · औसत निस्तारण 6.4 दिन",en:"Total grievances · avg. resolution 6.4 days"},
+
   skip:{hi:"मुख्य सामग्री पर जाएं",en:"Skip to main content"},
   skip_sr:{hi:"स्क्रीन रीडर एक्सेस",en:"Screen Reader Access"},
   util_gov:{hi:"भारत सरकार | राजस्थान सरकार",en:"Govt. of India | Govt. of Rajasthan"},
