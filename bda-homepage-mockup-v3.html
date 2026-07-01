@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>भरतपुर विकास प्राधिकरण — विरासत व विकास</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..600&family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:   #F5EEE1;   /* ivory sandstone */
+    --paper-2: #EFE5D3;
+    --sand:    #E6D7BE;
+    --cream:   #FBF6EC;
+    --ink:     #2C2114;   /* deep warm brown */
+    --ink-soft:#6A5A45;
+    --ink-dim: #8E7E65;
+    --terra:   #B4502B;   /* terracotta accent */
+    --terra-d: #92401F;
+    --gold:    #B98A34;
+    --gold-2:  #C79B45;
+    --jade:    #2E7A66;   /* peacock/jade */
+    --maroon:  #3A2416;   /* footer ground */
+    --line:    rgba(44,33,20,0.14);
+    --line-2:  rgba(44,33,20,0.24);
+    --focus:   #1f6f8b;
+
+    --maxw: 1200px;
+    --ease: cubic-bezier(.22,.61,.36,1);
+    --serif: 'Fraunces', 'Tiro Devanagari Hindi', Georgia, serif;
+    --deva:  'Tiro Devanagari Hindi', 'Mukta', serif;
+    --ui:    'Mukta', system-ui, 'Segoe UI', sans-serif;
+
+    --jaali: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg fill='none' stroke='%23B4502B' stroke-width='1' opacity='0.13'%3E%3Ccircle cx='0' cy='0' r='22'/%3E%3Ccircle cx='44' cy='0' r='22'/%3E%3Ccircle cx='0' cy='44' r='22'/%3E%3Ccircle cx='44' cy='44' r='22'/%3E%3Ccircle cx='22' cy='22' r='22'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--ui); font-size:17px; line-height:1.68; -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{ color:inherit; text-decoration:none; }
+  img{ display:block; max-width:100%; }
+  button{ font-family:var(--ui); cursor:pointer; }
+  ul{ margin:0; }
+  h1,h2,h3,h4{ margin:0; font-weight:600; line-height:1.15; }
+  :focus-visible{ outline:2.5px solid var(--focus); outline-offset:3px; border-radius:3px; }
+  ::selection{ background:var(--terra); color:var(--cream); }
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 32px; }
+  .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  .sr-only:focus{ position:fixed; top:10px; left:10px; width:auto; height:auto; padding:11px 17px; background:var(--terra); color:var(--cream); z-index:9999; border-radius:6px; clip:auto; font-weight:600; }
+  [id]{ scroll-margin-top:130px; }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } .reveal{ opacity:1 !important; transform:none !important; } }
+
+  /* ---- display type ---- */
+  .display{ font-family:var(--serif); font-weight:400; letter-spacing:-.015em; font-optical-sizing:auto; }
+  :lang(hi) .display{ font-family:var(--deva); font-weight:400; letter-spacing:0; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:10px; font-size:12px; font-weight:600; letter-spacing:.28em; text-transform:uppercase; color:var(--terra); }
+  .eyebrow::before, .eyebrow.two::after{ content:""; width:26px; height:1px; background:var(--terra); opacity:.7; }
+  :lang(hi) .eyebrow{ letter-spacing:.14em; }
+  .italic{ font-style:italic; color:var(--terra); }
+  :lang(hi) .italic{ font-style:normal; }
+
+  /* ---- ornaments ---- */
+  .ornament{ display:flex; align-items:center; justify-content:center; gap:16px; color:var(--gold); margin:0 auto; }
+  .ornament::before, .ornament::after{ content:""; height:1px; width:min(120px,18vw); background:linear-gradient(90deg, transparent, var(--gold-2)); }
+  .ornament::after{ background:linear-gradient(90deg, var(--gold-2), transparent); }
+  .ornament svg{ flex-shrink:0; }
+
+  /* ---- reveal ---- */
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
+  .reveal.in{ opacity:1; transform:none; }
+  .reveal.d1{ transition-delay:.08s; } .reveal.d2{ transition-delay:.16s; } .reveal.d3{ transition-delay:.24s; }
+
+  /* ---- arched (jharokha) image frame ---- */
+  .arch{ position:relative; border-radius:180px 180px 10px 10px; overflow:hidden; border:1px solid var(--line-2);
+    box-shadow:0 30px 60px -34px rgba(44,33,20,.6); background:var(--sand); }
+  .arch::after{ content:""; position:absolute; inset:7px; border:1px solid rgba(251,246,236,.4); border-radius:170px 170px 6px 6px; pointer-events:none; }
+  .arch img{ width:100%; height:100%; object-fit:cover; }
+
+  /* ===== text resize / high contrast ===== */
+  body[data-fs="lg"]{ font-size:18.5px; }
+  body[data-fs="xl"]{ font-size:20px; }
+  .a11y[aria-pressed="true"]{ background:var(--cream); color:var(--maroon); }
+  body.hc{ --paper:#fff; --paper-2:#fff; --cream:#fff; --sand:#fff; --ink:#000; --ink-soft:#000; --ink-dim:#111;
+    --terra:#9a2d00; --terra-d:#7a2400; --gold:#7a5200; --jade:#00594a; --line:#000; --line-2:#000; }
+  body.hc .arch, body.hc .card, body.hc .svc, body.hc .frame{ border:1.5px solid #000 !important; box-shadow:none !important; }
+  body.hc *{ text-shadow:none !important; }
+  body.hc a:hover{ text-decoration:underline; }
+
+  /* ============ UTILITY STRIP ============ */
+  .util{ background:var(--maroon); color:#e8dcc7; font-size:12.5px; }
+  .util .wrap{ display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:36px; padding:5px 32px; flex-wrap:wrap; }
+  .util .gov{ letter-spacing:.03em; opacity:.9; }
+  .util-tools{ display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+  .util .lang{ background:transparent; border:1px solid rgba(232,220,199,.3); color:#e8dcc7; border-radius:999px; padding:2px 11px; font-size:12px; font-weight:600; }
+  .util .lang[aria-pressed="true"]{ background:var(--gold); border-color:var(--gold); color:var(--maroon); }
+  .util .a11y{ background:transparent; border:1px solid rgba(232,220,199,.3); color:#e8dcc7; border-radius:5px; padding:2px 8px; font-size:12px; font-weight:600; }
+  .util .a11y:hover, .util .lang:hover{ background:rgba(232,220,199,.14); }
+  .util .sep{ width:1px; height:14px; background:rgba(232,220,199,.28); margin:0 4px; }
+  .util a{ color:#e8dcc7; }
+
+  /* ============ MASTHEAD ============ */
+  .masthead{ background:var(--cream); border-bottom:1px solid var(--line); position:relative; }
+  .masthead::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:3px;
+    background:repeating-linear-gradient(90deg, var(--terra) 0 14px, transparent 14px 20px, var(--gold) 20px 34px, transparent 34px 40px); opacity:.5; }
+  .masthead .wrap{ display:flex; align-items:center; gap:18px; padding:16px 32px; }
+  .lockup{ display:flex; align-items:center; gap:16px; flex:1; min-width:0; }
+  .emblem{ width:56px; height:56px; flex-shrink:0; }
+  .lockup h1{ font-family:var(--deva); font-weight:400; font-size:25px; color:var(--maroon); line-height:1.05; }
+  .lockup .en{ font-family:var(--serif); font-style:italic; font-size:13.5px; color:var(--terra); margin-top:3px; letter-spacing:.01em; }
+  .lockup .sub{ font-size:12px; color:var(--ink-dim); margin-top:2px; letter-spacing:.02em; }
+  .mast-right{ display:flex; align-items:center; gap:14px; flex-shrink:0; }
+  .search-toggle{ width:44px; height:44px; border-radius:50%; border:1px solid var(--line-2); background:transparent; color:var(--ink); display:flex; align-items:center; justify-content:center; transition:.2s; }
+  .search-toggle:hover{ background:var(--sand); border-color:var(--terra); }
+  .sso{ display:inline-flex; align-items:center; gap:8px; background:var(--terra); color:var(--cream); border-radius:999px; padding:11px 22px; font-weight:600; font-size:14.5px; transition:.2s; }
+  .sso:hover{ background:var(--terra-d); }
+
+  /* ============ NAV ============ */
+  .nav{ background:var(--cream); position:sticky; top:0; z-index:80; border-bottom:1px solid var(--line); box-shadow:0 6px 20px -18px rgba(44,33,20,.6); transition:padding .3s var(--ease); }
+  .nav .wrap{ display:flex; align-items:center; justify-content:center; gap:2px; }
+  .nav a{ font-size:14.5px; font-weight:600; color:var(--ink-soft); padding:15px 17px; position:relative; transition:color .2s; white-space:nowrap; }
+  .nav a:hover, .nav a.active{ color:var(--terra); }
+  .nav a::after{ content:""; position:absolute; left:17px; right:17px; bottom:9px; height:2px; background:var(--terra); border-radius:2px; transform:scaleX(0); transform-origin:center; transition:transform .25s var(--ease); }
+  .nav a:hover::after, .nav a.active::after{ transform:scaleX(1); }
+  .nav-toggle{ display:none; }
+
+  /* ============ HERO ============ */
+  .hero{ position:relative; background:
+      radial-gradient(120% 90% at 85% 0%, rgba(230,215,190,.6), transparent 55%),
+      var(--paper); overflow:hidden; }
+  .hero::before{ content:""; position:absolute; inset:0; background-image:var(--jaali); opacity:.6; pointer-events:none; }
+  .hero .wrap{ position:relative; display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center; padding:66px 32px 74px; }
+  .hero-tag{ display:inline-flex; align-items:center; gap:9px; font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--jade); background:rgba(46,122,102,.1); border:1px solid rgba(46,122,102,.3); padding:6px 14px; border-radius:999px; }
+  .hero h2{ font-size:clamp(34px,4.6vw,60px); color:var(--maroon); margin:24px 0 0; line-height:1.08; }
+  :lang(hi) .hero h2{ line-height:1.22; }
+  .hero-lead{ font-size:18px; color:var(--ink-soft); margin:22px 0 0; max-width:48ch; }
+  .hero-cta{ display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
+  .btn{ display:inline-flex; align-items:center; gap:10px; font-weight:600; font-size:15.5px; padding:15px 30px; border-radius:999px; border:none; transition:transform .25s var(--ease), background .2s, box-shadow .2s; }
+  .btn svg{ transition:transform .25s var(--ease); }
+  .btn:hover svg{ transform:translateX(4px); }
+  .btn-primary{ background:var(--maroon); color:var(--cream); box-shadow:0 16px 34px -18px rgba(58,36,22,.9); }
+  .btn-primary:hover{ transform:translateY(-2px); background:#4a2f1c; }
+  .btn-ghost{ background:transparent; color:var(--maroon); border:1.5px solid var(--line-2); }
+  .btn-ghost:hover{ transform:translateY(-2px); border-color:var(--terra); color:var(--terra); }
+  .hero-art{ position:relative; }
+  .hero-art .arch{ height:min(60vh,520px); }
+  .hero-art .cap{ position:absolute; left:22px; bottom:22px; right:22px; z-index:2; color:var(--cream); font-size:13px; text-shadow:0 2px 12px rgba(0,0,0,.6); }
+  .hero-art .cap b{ display:block; font-family:var(--serif); font-style:italic; font-size:16px; margin-bottom:2px; }
+  :lang(hi) .hero-art .cap b{ font-family:var(--deva); font-style:normal; }
+  .hero-art .cap-scrim{ position:absolute; left:0; right:0; bottom:0; height:45%; z-index:1; border-radius:0 0 10px 10px; background:linear-gradient(0deg, rgba(44,33,20,.85), transparent); }
+  .hero-folio{ position:absolute; top:-6px; right:-6px; z-index:2; font-family:var(--serif); font-style:italic; font-size:13px; color:var(--gold); }
+
+  /* ============ SECTION ============ */
+  .section{ padding:96px 0; position:relative; }
+  .section.tight{ padding:70px 0; }
+  .section.band{ background:var(--paper-2); }
+  .section.cream{ background:var(--cream); }
+  .head{ max-width:680px; }
+  .head.center{ margin:0 auto; text-align:center; }
+  .head h2{ font-size:clamp(30px,3.8vw,50px); color:var(--maroon); margin:18px 0 0; }
+  .head .sub{ font-size:17px; color:var(--ink-soft); margin-top:16px; }
+  .section-top{ display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:52px; }
+  .txtlink{ font-size:14px; font-weight:600; color:var(--terra); display:inline-flex; align-items:center; gap:7px; transition:gap .25s var(--ease); }
+  .txtlink:hover{ gap:12px; }
+
+  /* ============ INTRO STATEMENT + STATS ============ */
+  .statement{ font-family:var(--deva); font-size:clamp(24px,3.1vw,38px); line-height:1.4; color:var(--maroon); max-width:20ch; }
+  :lang(en) .statement{ font-family:var(--serif); line-height:1.25; }
+  .intro-grid{ display:grid; grid-template-columns:1.1fr 1fr; gap:64px; align-items:center; }
+  .stats{ display:grid; grid-template-columns:repeat(4,1fr); margin-top:60px; }
+  .stat{ padding:8px 30px; border-left:1px solid var(--line); }
+  .stat:first-child{ border-left:none; padding-left:0; }
+  .stat .v{ font-family:var(--serif); font-weight:500; font-size:clamp(38px,4.4vw,58px); line-height:1; color:var(--terra); letter-spacing:-.02em; }
+  .stat .l{ margin-top:12px; font-size:13.5px; color:var(--ink-soft); }
+
+  /* ============ SERVICES ============ */
+  .svc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .svc{ position:relative; background:var(--cream); border:1px solid var(--line); border-radius:14px 14px 14px 14px; padding:34px 30px 30px; display:flex; flex-direction:column; overflow:hidden; transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s; }
+  .svc::before{ content:""; position:absolute; top:0; left:0; right:0; height:3px; background:var(--terra); transform:scaleX(0); transform-origin:left; transition:transform .3s var(--ease); }
+  .svc:hover{ transform:translateY(-5px); box-shadow:0 26px 48px -30px rgba(44,33,20,.55); border-color:var(--line-2); }
+  .svc:hover::before{ transform:scaleX(1); }
+  .svc-top{ display:flex; align-items:center; justify-content:space-between; }
+  .svc-ico{ width:52px; height:52px; border-radius:12px; background:var(--paper-2); color:var(--terra); display:flex; align-items:center; justify-content:center; transition:.3s; }
+  .svc:hover .svc-ico{ background:var(--terra); color:var(--cream); }
+  .svc-idx{ font-family:var(--serif); font-style:italic; font-size:20px; color:var(--gold); opacity:.7; }
+  .svc h3{ font-size:20px; font-weight:600; margin:22px 0 8px; color:var(--maroon); }
+  .svc p{ font-size:14px; color:var(--ink-soft); margin:0 0 20px; flex:1; }
+  .svc-link{ font-size:13.5px; font-weight:600; color:var(--terra); display:inline-flex; align-items:center; gap:7px; transition:gap .25s var(--ease); }
+  .svc:hover .svc-link{ gap:12px; }
+
+  /* ============ FEATURE (e-auction) ============ */
+  .feature{ display:grid; grid-template-columns:.9fr 1.1fr; gap:56px; align-items:center; }
+  .feature .arch{ height:min(56vh,460px); }
+  .feature-body .badge{ display:inline-flex; align-items:center; gap:8px; background:rgba(180,80,43,.12); border:1px solid rgba(180,80,43,.4); color:var(--terra-d); padding:6px 14px; border-radius:999px; font-size:12.5px; font-weight:600; }
+  .feature-body .badge .dot{ width:7px; height:7px; border-radius:50%; background:var(--terra); animation:pulse 1.8s infinite; }
+  @keyframes pulse{ 0%{box-shadow:0 0 0 0 rgba(180,80,43,.55);} 70%{box-shadow:0 0 0 9px rgba(180,80,43,0);} 100%{box-shadow:0 0 0 0 rgba(180,80,43,0);} }
+  .feature-body h3{ font-family:var(--deva); font-weight:400; font-size:clamp(26px,3vw,40px); color:var(--maroon); margin:18px 0 16px; line-height:1.2; }
+  :lang(en) .feature-body h3{ font-family:var(--serif); }
+  .feature-body > p{ font-size:16px; color:var(--ink-soft); margin:0 0 26px; max-width:46ch; }
+  .feature-meta{ display:flex; gap:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-bottom:28px; }
+  .feature-meta > div{ padding:16px 26px 16px 0; margin-right:26px; border-right:1px solid var(--line); }
+  .feature-meta > div:last-child{ border:none; margin:0; padding-right:0; }
+  .feature-meta .k{ font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-dim); font-weight:600; }
+  .feature-meta .v{ font-family:var(--serif); font-size:22px; font-weight:500; color:var(--terra); margin-top:6px; }
+  :lang(hi) .feature-meta .v{ font-family:var(--deva); font-size:19px; }
+
+  /* ============ NOTICES ============ */
+  .notice-card{ border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--cream); box-shadow:0 20px 50px -40px rgba(44,33,20,.6); }
+  .tabs{ display:flex; border-bottom:1px solid var(--line); background:var(--paper-2); overflow-x:auto; scrollbar-width:none; }
+  .tabs::-webkit-scrollbar{ display:none; }
+  .tab-btn{ padding:17px 24px; font-weight:600; font-size:14px; color:var(--ink-dim); background:transparent; border:none; border-bottom:2px solid transparent; white-space:nowrap; transition:.2s; }
+  .tab-btn:hover{ color:var(--maroon); }
+  .tab-btn.active{ color:var(--terra); background:var(--cream); border-bottom-color:var(--terra); }
+  .tab-panel{ display:none; }
+  .tab-panel.active{ display:block; }
+  .n-row{ display:flex; gap:22px; align-items:center; padding:22px 28px; border-bottom:1px solid var(--line); transition:background .2s; }
+  .n-row:last-child{ border-bottom:none; }
+  .n-row:hover{ background:var(--paper); }
+  .n-date{ flex-shrink:0; width:56px; text-align:center; }
+  .n-date .d{ font-family:var(--serif); font-size:28px; font-weight:500; color:var(--terra); line-height:1; }
+  .n-date .m{ font-size:11px; color:var(--ink-dim); text-transform:uppercase; margin-top:3px; font-weight:600; }
+  .n-body{ flex:1; min-width:0; }
+  .n-tag{ display:inline-block; font-size:10.5px; font-weight:600; letter-spacing:.03em; text-transform:uppercase; padding:2px 10px; border-radius:999px; margin-bottom:8px; border:1px solid var(--line-2); color:var(--ink-soft); }
+  .n-title{ font-size:15.5px; color:var(--ink); line-height:1.45; }
+  .n-row:hover .n-title{ color:var(--terra); }
+  .n-go{ flex-shrink:0; color:var(--ink-dim); transition:transform .25s var(--ease), color .2s; }
+  .n-row:hover .n-go{ color:var(--terra); transform:translateX(4px); }
+  .card-foot{ padding:20px 28px; text-align:center; border-top:1px solid var(--line); background:var(--paper-2); }
+
+  /* ============ HERITAGE CHAPTER ============ */
+  .chapter{ position:relative; background:var(--maroon); color:var(--cream); overflow:hidden; }
+  .chapter::before{ content:""; position:absolute; inset:0; background-image:var(--jaali); opacity:.4; }
+  .chapter .wrap{ position:relative; padding:100px 32px; }
+  .chapter .head h2{ color:var(--cream); }
+  .chapter .head .sub{ color:rgba(245,238,225,.8); }
+  .chapter .eyebrow{ color:var(--gold-2); }
+  .chapter .eyebrow::before, .chapter .eyebrow.two::after{ background:var(--gold-2); }
+  .triptych{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:60px; }
+  .frame{ position:relative; border-radius:150px 150px 10px 10px; overflow:hidden; border:1px solid rgba(245,238,225,.2); aspect-ratio:3/4; }
+  .frame img{ width:100%; height:100%; object-fit:cover; transition:transform .8s var(--ease); }
+  .frame:hover img{ transform:scale(1.07); }
+  .frame .fscrim{ position:absolute; inset:0; background:linear-gradient(0deg, rgba(44,33,20,.9) 0%, transparent 55%); }
+  .frame .fcap{ position:absolute; left:22px; right:22px; bottom:22px; }
+  .frame .fcap .k{ font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold-2); font-weight:600; }
+  .frame .fcap b{ display:block; font-family:var(--serif); font-style:italic; font-weight:500; font-size:19px; color:var(--cream); margin-top:6px; }
+  :lang(hi) .frame .fcap b{ font-family:var(--deva); font-style:normal; }
+  .frame:nth-child(2){ margin-top:34px; }
+
+  /* ============ GALLERY ============ */
+  .gal{ display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:200px; gap:16px; }
+  .gal a{ position:relative; overflow:hidden; border-radius:12px; border:1px solid var(--line); }
+  .gal a.tall{ grid-row:span 2; }
+  .gal a.wide{ grid-column:span 2; }
+  .gal img{ width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease); }
+  .gal a:hover img{ transform:scale(1.06); }
+  .gal .gcap{ position:absolute; left:0; right:0; bottom:0; padding:26px 16px 13px; font-size:13px; font-weight:600; color:var(--cream); background:linear-gradient(0deg, rgba(44,33,20,.9), transparent); }
+
+  /* ============ TIMELINE ============ */
+  .steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; position:relative; }
+  .steps::before{ content:""; position:absolute; top:31px; left:10%; right:10%; height:1px; background:repeating-linear-gradient(90deg, var(--gold-2) 0 7px, transparent 7px 16px); opacity:.55; }
+  .step{ text-align:center; position:relative; }
+  .step .num{ width:64px; height:64px; margin:0 auto 22px; border-radius:50%; background:var(--cream); border:1px solid var(--gold-2); color:var(--terra); font-family:var(--serif); font-weight:500; font-size:24px; display:flex; align-items:center; justify-content:center; position:relative; z-index:1; transition:.3s var(--ease); }
+  .step:hover .num{ background:var(--terra); border-color:var(--terra); color:var(--cream); transform:translateY(-4px); }
+  .step h4{ font-size:17px; color:var(--maroon); margin-bottom:7px; }
+  .step p{ font-size:14px; color:var(--ink-soft); margin:0; }
+
+  /* ============ DOCUMENTS ============ */
+  .doc-list{ border-top:1px solid var(--line); max-width:900px; }
+  .doc-row{ display:flex; align-items:center; gap:22px; padding:24px 6px; border-bottom:1px solid var(--line); transition:padding-left .25s var(--ease); }
+  .doc-row:hover{ padding-left:16px; }
+  .doc-ico{ color:var(--terra); flex-shrink:0; }
+  .doc-row h4{ font-size:17px; font-weight:600; color:var(--maroon); }
+  .doc-row .meta{ font-size:12.5px; color:var(--ink-dim); margin-top:2px; letter-spacing:.03em; }
+  .doc-dl{ margin-left:auto; font-size:13.5px; font-weight:600; color:var(--terra); display:inline-flex; gap:8px; align-items:center; white-space:nowrap; }
+
+  /* ============ LEADERSHIP ============ */
+  .quotes{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .quote-card{ background:var(--cream); border:1px solid var(--line); border-radius:14px; padding:34px 30px; position:relative; }
+  .quote-card .qm{ font-family:var(--serif); font-size:60px; line-height:.6; color:var(--gold); opacity:.45; }
+  .quote-card .q{ font-family:var(--serif); font-style:italic; font-size:18.5px; line-height:1.55; color:var(--ink); margin:14px 0 26px; }
+  :lang(hi) .quote-card .q{ font-family:var(--deva); font-style:normal; font-size:17px; }
+  .qmeta{ display:flex; align-items:center; gap:14px; padding-top:22px; border-top:1px solid var(--line); }
+  .avatar{ width:50px; height:50px; border-radius:50%; background:linear-gradient(155deg, var(--terra), var(--gold)); color:var(--cream); font-family:var(--serif); font-weight:500; font-size:20px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .qmeta .role{ font-size:14.5px; font-weight:600; color:var(--maroon); }
+  .qmeta .role small{ display:block; font-size:11.5px; color:var(--ink-dim); font-weight:500; text-transform:uppercase; letter-spacing:.07em; margin-top:2px; }
+
+  /* ============ FAQ ============ */
+  .faq{ max-width:840px; border-top:1px solid var(--line); }
+  .faq-item{ border-bottom:1px solid var(--line); }
+  .faq-q{ width:100%; text-align:left; display:flex; justify-content:space-between; align-items:center; gap:18px; padding:26px 4px; background:none; border:none; font-size:19px; font-weight:600; color:var(--maroon); font-family:var(--deva); transition:color .2s; }
+  :lang(en) .faq-q{ font-family:var(--serif); font-weight:500; }
+  .faq-q:hover{ color:var(--terra); }
+  .faq-q .pm{ flex-shrink:0; width:24px; height:24px; position:relative; }
+  .faq-q .pm::before, .faq-q .pm::after{ content:""; position:absolute; background:var(--terra); border-radius:2px; transition:transform .3s var(--ease); }
+  .faq-q .pm::before{ top:11px; left:2px; right:2px; height:2px; }
+  .faq-q .pm::after{ left:11px; top:2px; bottom:2px; width:2px; }
+  .faq-item.open .pm::after{ transform:scaleY(0); }
+  .faq-a{ max-height:0; overflow:hidden; transition:max-height .35s var(--ease); }
+  .faq-item.open .faq-a{ max-height:220px; }
+  .faq-a p{ padding:0 4px 28px; margin:0; font-size:15.5px; color:var(--ink-soft); max-width:70ch; }
+
+  /* ============ CONTACT ============ */
+  .contact-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  .contact-card{ background:var(--cream); padding:30px 26px; }
+  .contact-card h4{ font-size:15px; font-weight:600; color:var(--maroon); margin-bottom:12px; }
+  .contact-card .ci{ font-size:13px; color:var(--ink-soft); line-height:1.9; word-break:break-word; }
+  .contact-card .ci a:hover{ color:var(--terra); }
+
+  /* ============ CONNECT BAND ============ */
+  .connect{ position:relative; background:var(--jade); color:var(--cream); overflow:hidden; }
+  .connect::before{ content:""; position:absolute; inset:0; background-image:var(--jaali); opacity:.25; filter:invert(1); }
+  .connect .wrap{ position:relative; display:flex; align-items:center; justify-content:space-between; gap:36px; flex-wrap:wrap; padding:64px 32px; }
+  .connect h2{ font-family:var(--deva); font-weight:400; font-size:clamp(26px,3vw,40px); margin:0 0 12px; }
+  :lang(en) .connect h2{ font-family:var(--serif); }
+  .connect p{ margin:0; max-width:440px; font-size:16px; color:rgba(245,238,225,.9); }
+  .connect .eyebrow{ color:#bfe6dc; }
+  .connect .eyebrow::before{ background:#bfe6dc; }
+  .qr{ width:118px; height:118px; background:var(--cream); border-radius:16px; padding:12px; flex-shrink:0; box-shadow:0 20px 46px -20px rgba(0,0,0,.5); }
+
+  /* ============ FOOTER ============ */
+  footer{ background:var(--maroon); color:#d9cbb3; position:relative; }
+  footer::before{ content:""; position:absolute; top:0; left:0; right:0; height:3px;
+    background:repeating-linear-gradient(90deg, var(--terra) 0 14px, transparent 14px 20px, var(--gold) 20px 34px, transparent 34px 40px); }
+  .foot-main{ display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:44px; padding:72px 32px 40px; }
+  .foot-brand{ display:flex; align-items:center; gap:13px; margin-bottom:18px; }
+  .foot-brand h3{ font-family:var(--deva); font-weight:400; font-size:19px; color:var(--cream); }
+  .foot-brand .en{ font-family:var(--serif); font-style:italic; font-size:11.5px; color:var(--gold-2); }
+  .foot-desc{ font-size:14px; line-height:1.7; color:#c3b499; margin:0 0 18px; max-width:300px; }
+  .nodal{ background:rgba(245,238,225,.06); border:1px solid rgba(245,238,225,.12); border-radius:12px; padding:16px 18px; font-size:13px; }
+  .nodal b{ color:var(--cream); }
+  .nodal a{ color:var(--gold-2); }
+  .foot-main h4{ color:var(--cream); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-bottom:18px; }
+  .foot-main ul{ list-style:none; padding:0; display:grid; gap:11px; font-size:14px; }
+  .foot-main ul a{ color:#c3b499; transition:color .2s; }
+  .foot-main ul a:hover{ color:var(--gold-2); }
+  .social{ display:flex; gap:9px; margin-top:20px; }
+  .social a{ width:36px; height:36px; border-radius:50%; border:1px solid rgba(245,238,225,.22); display:flex; align-items:center; justify-content:center; color:#d9cbb3; transition:.2s; }
+  .social a:hover{ background:var(--gold); border-color:var(--gold); color:var(--maroon); }
+  .foot-bottom{ border-top:1px solid rgba(245,238,225,.14); }
+  .foot-bottom .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:22px 32px; font-size:12.5px; color:#ab9c81; }
+  .foot-bottom a{ color:#c3b499; }
+  .gigw{ display:inline-flex; align-items:center; gap:6px; }
+  .visitor{ font-family:monospace; letter-spacing:2px; background:rgba(245,238,225,.08); padding:2px 9px; border-radius:4px; color:var(--cream); }
+
+  /* ---- back to top ---- */
+  .totop{ position:fixed; right:22px; bottom:22px; width:48px; height:48px; border-radius:50%; background:var(--terra); color:var(--cream); border:none; display:flex; align-items:center; justify-content:center; box-shadow:0 12px 26px -10px rgba(0,0,0,.5); opacity:0; visibility:hidden; transform:translateY(10px); transition:.25s var(--ease); z-index:90; }
+  .totop.show{ opacity:1; visibility:visible; transform:none; }
+
+  /* ---- toast ---- */
+  .toast{ position:fixed; left:50%; bottom:26px; transform:translate(-50%,16px); z-index:2000; display:flex; align-items:center; gap:12px; max-width:min(92vw,460px); background:var(--cream); color:var(--ink); border:1px solid var(--line-2); border-left:3px solid var(--terra); border-radius:12px; padding:14px 16px; box-shadow:0 22px 50px -18px rgba(44,33,20,.55); font-size:14px; opacity:0; visibility:hidden; transition:.25s var(--ease); }
+  .toast.show{ opacity:1; visibility:visible; transform:translate(-50%,0); }
+  .toast .ti{ color:var(--terra); flex-shrink:0; }
+  .toast .tclose{ background:none; border:none; color:var(--ink-dim); font-size:16px; padding:2px 4px; flex-shrink:0; }
+
+  /* ---- search overlay ---- */
+  .search-ov{ position:fixed; inset:0; z-index:200; background:rgba(44,33,20,.55); backdrop-filter:blur(4px); display:flex; align-items:flex-start; justify-content:center; padding-top:16vh; opacity:0; visibility:hidden; transition:.25s; }
+  .search-ov.open{ opacity:1; visibility:visible; }
+  .search-box{ width:min(92vw,640px); background:var(--cream); border-radius:16px; padding:12px; box-shadow:0 40px 80px -30px #000; display:flex; align-items:center; gap:10px; transform:translateY(-14px); transition:transform .25s var(--ease); }
+  .search-ov.open .search-box{ transform:none; }
+  .search-box input{ flex:1; border:none; outline:none; background:transparent; font-size:19px; font-family:var(--ui); color:var(--ink); padding:14px 8px; }
+  .search-box .go{ background:var(--terra); color:var(--cream); border:none; width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:1040px){
+    .hero .wrap{ grid-template-columns:1fr; gap:40px; }
+    .hero-art{ order:-1; }
+    .intro-grid{ grid-template-columns:1fr; gap:36px; }
+    .svc-grid{ grid-template-columns:repeat(2,1fr); }
+    .feature{ grid-template-columns:1fr; gap:36px; }
+    .triptych{ grid-template-columns:1fr 1fr; }
+    .frame:nth-child(2){ margin-top:0; }
+    .frame:nth-child(3){ grid-column:1 / -1; aspect-ratio:16/9; border-radius:120px 120px 10px 10px; }
+    .quotes{ grid-template-columns:1fr; }
+    .contact-grid{ grid-template-columns:repeat(2,1fr); }
+    .steps{ grid-template-columns:repeat(2,1fr); gap:40px 20px; }
+    .steps::before{ display:none; }
+    .gal{ grid-template-columns:repeat(2,1fr); }
+    .foot-main{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:760px){
+    .wrap{ padding-left:20px; padding-right:20px; }
+    .util .gov{ display:none; }
+    .util .wrap{ justify-content:center; padding-left:20px; padding-right:20px; }
+    .nav .wrap{ display:none; flex-direction:column; align-items:stretch; }
+    .nav.open .wrap{ display:flex; }
+    .nav a{ border-bottom:1px solid var(--line); text-align:center; }
+    .nav-toggle{ display:flex; align-items:center; justify-content:center; gap:9px; width:100%; padding:14px; background:var(--cream); color:var(--maroon); border:none; font-weight:600; }
+    .masthead .wrap{ flex-wrap:wrap; }
+    .mast-right{ margin-left:auto; }
+    .section{ padding:64px 0; }
+    .chapter .wrap{ padding:70px 20px; }
+    .stats{ grid-template-columns:repeat(2,1fr); gap:34px 0; }
+    .stat{ padding:6px 22px; }
+    .stat:nth-child(odd){ border-left:none; padding-left:0; }
+    .svc-grid{ grid-template-columns:1fr; }
+    .triptych{ grid-template-columns:1fr; }
+    .frame:nth-child(3){ aspect-ratio:3/4; }
+    .contact-grid{ grid-template-columns:1fr; }
+    .gal{ grid-template-columns:1fr 1fr; grid-auto-rows:150px; }
+    .gal a.wide{ grid-column:span 2; }
+    .foot-main{ grid-template-columns:1fr; }
+    .connect .wrap{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+<script>
+  window.handleImgError = function(img){
+    img.onerror = null; img.style.display='none';
+    if(img.parentElement){ img.parentElement.style.background='linear-gradient(150deg,#B4502B,#B98A34)'; }
+  };
+</script>
+
+<a href="#main" class="sr-only" data-i18n="skip">मुख्य सामग्री पर जाएं</a>
+
+<!-- ===== UTILITY ===== -->
+<div class="util">
+  <div class="wrap">
+    <span class="gov" data-i18n="util_gov">भारत सरकार &nbsp;·&nbsp; राजस्थान सरकार</span>
+    <div class="util-tools">
+      <a href="#main" class="a11y" style="text-decoration:none" data-i18n="sr_access">स्क्रीन रीडर</a>
+      <span class="sep"></span>
+      <button class="a11y" id="fsMinus" aria-label="फ़ॉन्ट घटाएं">A−</button>
+      <button class="a11y" id="fsReset" aria-label="सामान्य फ़ॉन्ट">A</button>
+      <button class="a11y" id="fsPlus" aria-label="फ़ॉन्ट बढ़ाएं">A+</button>
+      <button class="a11y" id="hcToggle" aria-pressed="false" title="उच्च कंट्रास्ट" aria-label="उच्च कंट्रास्ट">◐</button>
+      <span class="sep"></span>
+      <button class="lang" data-lang="hi" aria-pressed="true">हिन्दी</button>
+      <button class="lang" data-lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MASTHEAD ===== -->
+<div class="masthead">
+  <div class="wrap">
+    <a href="#" class="lockup" aria-label="भरतपुर विकास प्राधिकरण — होम">
+      <svg class="emblem" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+        <path d="M30 3 C16 3 5 14 5 30 C5 44 16 55 30 57 C44 55 55 44 55 30 C55 14 44 3 30 3 Z" fill="#F5EEE1" stroke="#B4502B" stroke-width="1.5"/>
+        <path d="M30 12 Q22 12 22 22 L22 40 L38 40 L38 22 Q38 12 30 12 Z" fill="none" stroke="#3A2416" stroke-width="1.4"/>
+        <path d="M30 12 L30 40 M22 26 L38 26" stroke="#3A2416" stroke-width="1.1"/>
+        <circle cx="30" cy="19" r="3" fill="#2E7A66"/>
+        <path d="M15 46 Q30 39 45 46" stroke="#B98A34" stroke-width="1.6" fill="none"/>
+      </svg>
+      <div>
+        <h1>भरतपुर विकास प्राधिकरण</h1>
+        <div class="en">Bharatpur Development Authority</div>
+        <div class="sub" data-i18n="mast_sub">नगरीय विकास एवं आवासन विभाग · राजस्थान</div>
+      </div>
+    </a>
+    <div class="mast-right">
+      <button class="search-toggle" id="searchOpen" aria-label="खोजें">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+      <a href="#" class="sso"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg> <span data-i18n="sso">SSO लॉगिन</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NAV ===== -->
+<button class="nav-toggle" id="navToggle" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg> <span data-i18n="menu">मेन्यू</span></button>
+<nav class="nav" id="nav" aria-label="मुख्य मेन्यू">
+  <div class="wrap">
+    <a href="#" class="active" aria-current="page" data-i18n="nav_home">होम</a>
+    <a href="#about" data-i18n="nav_about">हमारे बारे में</a>
+    <a href="#services" data-i18n="nav_land">भूमि का बैंक</a>
+    <a href="#services" data-i18n="nav_plan">नगर नियोजन</a>
+    <a href="#documents" data-i18n="nav_docs">दस्तावेज़</a>
+    <a href="#services" data-i18n="nav_citizen">सिटीजन कॉर्नर</a>
+    <a href="#gallery" data-i18n="nav_media">मीडिया गैलरी</a>
+    <a href="#contact" data-i18n="nav_contact">संपर्क</a>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="hero-tag reveal" data-i18n="hero_tag">केवलादेव घना · यूनेस्को विश्व धरोहर</span>
+      <h2 class="display reveal d1" data-i18n="hero_h">विरासत की नगरी में,<br>नियोजित कल का निर्माण।</h2>
+      <p class="hero-lead reveal d2" data-i18n="hero_p">भूमि आवंटन, नगर नियोजन और शहरी अधोसंरचना की सेवाएँ अब सहज और ऑनलाइन। एक अजेय किला, एक आर्द्रभूमि, और एक ऐसा नगर जिसे हम मिलकर गढ़ रहे हैं।</p>
+      <div class="hero-cta reveal d3">
+        <a href="#services" class="btn btn-primary"><span data-i18n="hero_cta1">सेवाएँ देखें</span> <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#notices" class="btn btn-ghost" data-i18n="hero_cta2">नवीनतम सूचनाएं</a>
+      </div>
+    </div>
+    <div class="hero-art reveal d2">
+      <span class="hero-folio">Est. भरतपुर</span>
+      <div class="arch">
+        <img src="287b68e0c29d59260d7233cc30ceb007.jpg" alt="केवलादेव घना की आर्द्रभूमि में राजहंस" onerror="handleImgError(this)">
+        <div class="cap-scrim"></div>
+      </div>
+      <div class="cap"><b data-i18n="hero_cap_b">केवलादेव घना</b><span data-i18n="hero_cap">राजहंसों की नगरी · विश्व धरोहर स्थल</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== INTRO + STATS ===== -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="intro-grid">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="about_eyebrow">प्राधिकरण के बारे में</span>
+        <p class="statement" style="margin-top:22px" data-i18n="about_statement">एक अजेय किला, एक <span class="italic">यूनेस्को आर्द्रभूमि</span>, और एक नगर — हम सबका।</p>
+      </div>
+      <div class="reveal d2">
+        <p style="font-size:16.5px; color:var(--ink-soft); margin:0" data-i18n="about_body">भरतपुर विकास प्राधिकरण नगर के नियोजित विस्तार, भूमि आवंटन एवं शहरी अधोसंरचना के लिए उत्तरदायी है — पारदर्शिता, विरासत के सम्मान और नागरिक-केंद्रित सेवाओं के साथ। हमारा प्रयास है कि हर सेवा नागरिक की पहुँच में, सरल और सम्मानजनक हो।</p>
+      </div>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="v"><span data-count="370">0</span>+</div><div class="l" data-i18n="stat1">केवलादेव में पक्षी प्रजातियाँ</div></div>
+      <div class="stat"><div class="v">1985</div><div class="l" data-i18n="stat2">यूनेस्को विश्व धरोहर घोषित</div></div>
+      <div class="stat"><div class="v"><span data-count="45">0</span>+</div><div class="l" data-i18n="stat3">विकसित व नियोजित कॉलोनियाँ</div></div>
+      <div class="stat"><div class="v">24×7</div><div class="l" data-i18n="stat4">ऑनलाइन नागरिक सेवाएँ</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section band" id="services">
+  <div class="wrap">
+    <div class="section-top reveal">
+      <div class="head">
+        <span class="eyebrow" data-i18n="svc_eyebrow">नागरिक सेवाएँ</span>
+        <h2 class="display" data-i18n="svc_head">जो चाहिए, सीधे यहाँ से</h2>
+        <p class="sub" data-i18n="svc_sub">भूखंड आवेदन से भुगतान और शिकायत तक — सर्वाधिक उपयोग की जाने वाली सेवाएँ एक स्थान पर।</p>
+      </div>
+    </div>
+    <div class="svc-grid reveal">
+      <a class="svc" href="#">
+        <div class="svc-top"><span class="svc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="11" rx="1.5"/><path d="M3 9l9-6 9 6"/></svg></span><span class="svc-idx">01</span></div>
+        <h3 data-i18n="t1_t">प्लॉट हेतु आवेदन</h3><p data-i18n="t1_d">आवासीय व व्यावसायिक भूखंड योजनाएं</p>
+        <span class="svc-link"><span data-i18n="t1_l">आवेदन करें</span> →</span>
+      </a>
+      <a class="svc" href="#">
+        <div class="svc-top"><span class="svc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><span class="svc-idx">02</span></div>
+        <h3 data-i18n="t2_t">आवेदन की स्थिति</h3><p data-i18n="t2_d">क्रमांक से आवेदन की प्रगति जाँचें</p>
+        <span class="svc-link"><span data-i18n="t2_l">जाँचें</span> →</span>
+      </a>
+      <a class="svc" href="#">
+        <div class="svc-top"><span class="svc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></span><span class="svc-idx">03</span></div>
+        <h3 data-i18n="t3_t">बकाया राशि</h3><p data-i18n="t3_d">किस्त व शुल्क का ऑनलाइन भुगतान</p>
+        <span class="svc-link"><span data-i18n="t3_l">भुगतान करें</span> →</span>
+      </a>
+      <a class="svc" href="#">
+        <div class="svc-top"><span class="svc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H7l-3 4z"/></svg></span><span class="svc-idx">04</span></div>
+        <h3 data-i18n="t4_t">शिकायत / RTI</h3><p data-i18n="t4_d">निवारण एवं सूचना का अधिकार</p>
+        <span class="svc-link"><span data-i18n="t4_l">दर्ज करें</span> →</span>
+      </a>
+      <a class="svc" href="#">
+        <div class="svc-top"><span class="svc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M6 19V9l6-5 6 5v10"/></svg></span><span class="svc-idx">05</span></div>
+        <h3 data-i18n="t5_t">मास्टर प्लान</h3><p data-i18n="t5_d">क्षेत्रवार नगरीय योजनाएं देखें</p>
+        <span class="svc-link"><span data-i18n="t5_l">देखें</span> →</span>
+      </a>
+      <a class="svc" href="#">
+        <div class="svc-top"><span class="svc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg></span><span class="svc-idx">06</span></div>
+        <h3 data-i18n="t6_t">फॉर्म डाउनलोड</h3><p data-i18n="t6_d">आवश्यक प्रपत्र व प्रारूप</p>
+        <span class="svc-link"><span data-i18n="t6_l">डाउनलोड</span> →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURE: E-AUCTION ===== -->
+<section class="section" aria-label="ई-नीलामी">
+  <div class="wrap">
+    <div class="feature">
+      <div class="reveal">
+        <div class="arch"><img src="Other-Factors-To-Consider-419.jpg" alt="व्यावसायिक भूखंड — ई-नीलामी" onerror="handleImgError(this)"></div>
+      </div>
+      <div class="feature-body reveal d2">
+        <span class="badge"><span class="dot"></span> <span data-i18n="auc_badge">सक्रिय बोली</span></span>
+        <h3 data-i18n="auc_title">व्यावसायिक भूखंड — सेक्टर 9, भरतपुर</h3>
+        <p data-i18n="auc_desc">क्षेत्रफल 450 वर्ग गज तक के व्यावसायिक भूखंडों हेतु ऑनलाइन ई-नीलामी आमंत्रित। पंजीकरण व बोली पूर्णतः ऑनलाइन।</p>
+        <div class="feature-meta">
+          <div><div class="k" data-i18n="auc_m1">अंतिम तिथि</div><div class="v">08 जुलाई 2026</div></div>
+          <div><div class="k" data-i18n="auc_m2">भूखंड संख्या</div><div class="v">14</div></div>
+          <div><div class="k" data-i18n="auc_m3">पंजीकरण</div><div class="v" data-i18n="auc_online">ऑनलाइन</div></div>
+        </div>
+        <a href="#" class="btn btn-primary"><span data-i18n="auc_cta">नीलामी विवरण देखें</span> <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NOTICES ===== -->
+<section class="section band" id="notices">
+  <div class="wrap">
+    <div class="section-top reveal">
+      <div class="head">
+        <span class="eyebrow" data-i18n="not_eyebrow">पारदर्शिता</span>
+        <h2 class="display" data-i18n="not_head">सूचनाएं व अपडेट</h2>
+      </div>
+      <a href="#" class="txtlink" data-i18n="all_notices">सभी सूचनाएं →</a>
+    </div>
+    <div class="notice-card reveal">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="press" data-i18n="tab_press">प्रेस विज्ञप्ति</button>
+        <button class="tab-btn" data-tab="doc" data-i18n="tab_doc">सरकारी दस्तावेज़</button>
+        <button class="tab-btn" data-tab="tender" data-i18n="tab_tender">टेंडर</button>
+        <button class="tab-btn" data-tab="update" data-i18n="tab_update">विभागीय अपडेट</button>
+      </div>
+      <div class="tab-panel active" data-panel="press">
+        <div class="n-row"><div class="n-date"><div class="d">23</div><div class="m" data-i18n="m_jun">जून</div></div><div class="n-body"><span class="n-tag" data-i18n="tg_committee">समिति</span><a class="n-title" href="#" data-i18n="n1">मंत्रिमंडलीय उप-समिति की बैठक — भूमि आवंटन प्रकरणों की विस्तृत समीक्षा</a></div><span class="n-go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <div class="n-row"><div class="n-date"><div class="d">21</div><div class="m" data-i18n="m_jun">जून</div></div><div class="n-body"><span class="n-tag" data-i18n="tg_camp">शिविर</span><a class="n-title" href="#" data-i18n="n2">पाली में योगमय सुबह — कैबिनेट मंत्री व जिला प्रभारी मंत्री शामिल हुए</a></div><span class="n-go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <div class="n-row"><div class="n-date"><div class="d">15</div><div class="m" data-i18n="m_jun">जून</div></div><div class="n-body"><span class="n-tag" data-i18n="tg_camp">शिविर</span><a class="n-title" href="#" data-i18n="n3">मुख्य सचिव ने किया "शहरी सेवा शिविर-2026" का अवलोकन</a></div><span class="n-go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </div>
+      <div class="tab-panel" data-panel="doc">
+        <div class="n-row"><div class="n-date"><div class="d">30</div><div class="m" data-i18n="m_jun">जून</div></div><div class="n-body"><span class="n-tag" data-i18n="tg_colony">कॉलोनी</span><a class="n-title" href="#" data-i18n="n4">Girish Vihar Colony — आवंटन सूची प्रकाशित</a></div><span class="n-go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <div class="n-row"><div class="n-date"><div class="d">30</div><div class="m" data-i18n="m_jun">जून</div></div><div class="n-body"><span class="n-tag" data-i18n="tg_colony">कॉलोनी</span><a class="n-title" href="#" data-i18n="n5">Mahaveer Nagar Colony — दस्तावेज़ अपलोड</a></div><span class="n-go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <div class="n-row"><div class="n-date"><div class="d">29</div><div class="m" data-i18n="m_jun">जून</div></div><div class="n-body"><span class="n-tag" data-i18n="tg_colony">कॉलोनी</span><a class="n-title" href="#" data-i18n="n6">Vishnu Nagar Phase-2 — खसरा विवरण</a></div><span class="n-go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </div>
+      <div class="tab-panel" data-panel="tender">
+        <div class="n-row"><div class="n-date"><div class="d">22</div><div class="m" data-i18n="m_jun">जून</div></div><div class="n-body"><span class="n-tag" data-i18n="tg_tender">निविदा</span><a class="n-title" href="#" data-i18n="n7">Works 01 to 02 — निर्माण कार्य हेतु निविदा आमंत्रण</a></div><span class="n-go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <div class="n-row"><div class="n-date"><div class="d">19</div><div class="m" data-i18n="m_jun">जून</div></div><div class="n-body"><span class="n-tag" data-i18n="tg_tender">निविदा</span><a class="n-title" href="#" data-i18n="n8">Works 01 — सड़क व जल निकासी कार्य</a></div><span class="n-go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <div class="n-row"><div class="n-date"><div class="d">10</div><div class="m" data-i18n="m_jun">जून</div></div><div class="n-body"><span class="n-tag" data-i18n="tg_tender">निविदा</span><a class="n-title" href="#" data-i18n="n9">Works 01 — विद्युतीकरण कार्य निविदा</a></div><span class="n-go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </div>
+      <div class="tab-panel" data-panel="update">
+        <div class="n-row"><div class="n-date"><div class="d">25</div><div class="m" data-i18n="m_jun">जून</div></div><div class="n-body"><span class="n-tag" data-i18n="tg_rule">नियम</span><a class="n-title" href="#" data-i18n="n10">कृषि भूमि के गैर-कृषिक प्रयोजन हेतु पट्टा विलेख जारी करने बाबत्</a></div><span class="n-go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <div class="n-row"><div class="n-date"><div class="d">24</div><div class="m" data-i18n="m_jun">जून</div></div><div class="n-body"><span class="n-tag" data-i18n="tg_plan">मास्टर प्लान</span><a class="n-title" href="#" data-i18n="n11">रूपवास के नगरीय क्षेत्र का प्लान 2041 (प्रारूप) — आपत्ति व सुझाव आमंत्रित</a></div><span class="n-go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <div class="n-row"><div class="n-date"><div class="d">18</div><div class="m" data-i18n="m_jun">जून</div></div><div class="n-body"><span class="n-tag" data-i18n="tg_appt">नियुक्ति</span><a class="n-title" href="#" data-i18n="n12">डेगाना सिविक सर्वे व मास्टर प्लान 2041 हेतु निर्धारण</a></div><span class="n-go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </div>
+      <div class="card-foot"><a href="#" class="txtlink" style="justify-content:center" data-i18n="all_notices">सभी सूचनाएं →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HERITAGE CHAPTER ===== -->
+<section class="chapter" id="heritage">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow two" data-i18n="her_eyebrow">भरतपुर की विरासत</span>
+      <h2 class="display" data-i18n="her_head">लोहागढ़ से केवलादेव तक</h2>
+      <p class="sub" data-i18n="her_sub">एक अजेय किला, एक यूनेस्को आर्द्रभूमि और शाही महलों की धरोहर — भरतपुर की आत्मा को एक साथ समेटे हुए।</p>
+    </div>
+    <div class="triptych reveal">
+      <a class="frame" href="#gallery"><img src="lohagarh-fort-travel-rajasthan.jpg" alt="लोहागढ़ किला" onerror="handleImgError(this)"><div class="fscrim"></div><div class="fcap"><span class="k" data-i18n="her1_k">विरासत</span><b data-i18n="her1_t">लोहागढ़ किला</b></div></a>
+      <a class="frame" href="#gallery"><img src="287b68e0c29d59260d7233cc30ceb007.jpg" alt="केवलादेव में राजहंस" onerror="handleImgError(this)"><div class="fscrim"></div><div class="fcap"><span class="k" data-i18n="her2_k">पक्षी विहार</span><b data-i18n="her2_t">केवलादेव घना</b></div></a>
+      <a class="frame" href="#gallery"><img src="Bharatpur-Palace-And-Museum-resized.jpg" alt="भरतपुर महल व संग्रहालय" onerror="handleImgError(this)"><div class="fscrim"></div><div class="fcap"><span class="k" data-i18n="her3_k">महल</span><b data-i18n="her3_t">भरतपुर महल व संग्रहालय</b></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="section" id="gallery">
+  <div class="wrap">
+    <div class="section-top reveal">
+      <div class="head">
+        <span class="eyebrow" data-i18n="gal_eyebrow">गैलरी</span>
+        <h2 class="display" data-i18n="gal_head">झलकियाँ व आयोजन</h2>
+      </div>
+      <a href="#" class="txtlink" data-i18n="gal_link">पूरी गैलरी →</a>
+    </div>
+    <div class="gal reveal">
+      <a class="wide" href="#"><img src="287b68e0c29d59260d7233cc30ceb007.jpg" alt="केवलादेव में राजहंस" onerror="handleImgError(this)"><span class="gcap" data-i18n="g1">केवलादेव घना राष्ट्रीय उद्यान</span></a>
+      <a class="tall" href="#"><img src="lohagarh-fort-travel-rajasthan.jpg" alt="लोहागढ़ किला" onerror="handleImgError(this)"><span class="gcap" data-i18n="g2">लोहागढ़ किला</span></a>
+      <a href="#"><img src="admire-the-fort-architecture.jpg" alt="किले की स्थापत्य कला" onerror="handleImgError(this)"><span class="gcap" data-i18n="g5">किले की स्थापत्य कला</span></a>
+      <a href="#"><img src="bharatpur-keoladeo.jpg" alt="केवलादेव संध्या" onerror="handleImgError(this)"><span class="gcap" data-i18n="g3">संध्याकालीन दृश्य</span></a>
+      <a class="wide" href="#"><img src="Bharatpur-Palace-And-Museum-resized.jpg" alt="भरतपुर महल" onerror="handleImgError(this)"><span class="gcap" data-i18n="g4">भरतपुर महल व संग्रहालय</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TIMELINE ===== -->
+<section class="section band tight">
+  <div class="wrap">
+    <div class="head center reveal" style="margin-bottom:56px">
+      <span class="eyebrow" data-i18n="tl_eyebrow">कैसे आवेदन करें</span>
+      <h2 class="display" data-i18n="tl_head">आवेदन से आवंटन तक</h2>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div class="num">1</div><h4 data-i18n="tl1_h">पंजीकरण व आवेदन</h4><p data-i18n="tl1_p">SSO लॉगिन कर योजना चुनें व प्रपत्र भरें</p></div>
+      <div class="step"><div class="num">2</div><h4 data-i18n="tl2_h">दस्तावेज़ सत्यापन</h4><p data-i18n="tl2_p">प्राधिकरण द्वारा दस्तावेज़ों की जाँच</p></div>
+      <div class="step"><div class="num">3</div><h4 data-i18n="tl3_h">भुगतान</h4><p data-i18n="tl3_p">निर्धारित राशि का ऑनलाइन भुगतान</p></div>
+      <div class="step"><div class="num">4</div><h4 data-i18n="tl4_h">आवंटन पत्र</h4><p data-i18n="tl4_p">स्वीकृति उपरांत डिजिटल आवंटन पत्र</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DOCUMENTS ===== -->
+<section class="section" id="documents">
+  <div class="wrap">
+    <div class="section-top reveal">
+      <div class="head">
+        <span class="eyebrow" data-i18n="doc_eyebrow">नगर नियोजन</span>
+        <h2 class="display" data-i18n="doc_head">मास्टर प्लान व डाउनलोड</h2>
+      </div>
+      <a href="#" class="txtlink" data-i18n="doc_more">सभी दस्तावेज़ →</a>
+    </div>
+    <div class="doc-list reveal">
+      <div class="doc-row"><span class="doc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg></span><div><h4 data-i18n="d1_h">भरतपुर मास्टर प्लान 2041</h4><div class="meta">PDF · 8.2 MB</div></div><a class="doc-dl" href="#"><span data-i18n="dl">डाउनलोड</span> ↓</a></div>
+      <div class="doc-row"><span class="doc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg></span><div><h4 data-i18n="d2_h">रूपवास नगरीय प्लान (प्रारूप)</h4><div class="meta">PDF · 4.6 MB</div></div><a class="doc-dl" href="#"><span data-i18n="dl">डाउनलोड</span> ↓</a></div>
+      <div class="doc-row"><span class="doc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg></span><div><h4 data-i18n="d3_h">भूमि उपयोग दिशा-निर्देश</h4><div class="meta">PDF · 2.1 MB</div></div><a class="doc-dl" href="#"><span data-i18n="dl">डाउनलोड</span> ↓</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LEADERSHIP ===== -->
+<section class="section band">
+  <div class="wrap">
+    <div class="head reveal" style="margin-bottom:52px">
+      <span class="eyebrow" data-i18n="lead_eyebrow">नेतृत्व का संदेश</span>
+      <h2 class="display" data-i18n="lead_head">प्राधिकरण की प्रतिबद्धता</h2>
+    </div>
+    <div class="quotes reveal">
+      <div class="quote-card"><div class="qm">“</div><p class="q" data-i18n="l1_q">नागरिकों तक पारदर्शी व त्वरित सेवाएं पहुँचाना हमारी प्राथमिकता है।</p><div class="qmeta"><span class="avatar">अ</span><span class="role" data-i18n="l1_r">अध्यक्ष<small>Chairman</small></span></div></div>
+      <div class="quote-card"><div class="qm">“</div><p class="q" data-i18n="l2_q">डिजिटल माध्यम से भूमि आवंटन प्रक्रिया अब अधिक सरल व जवाबदेह बनी है।</p><div class="qmeta"><span class="avatar">स</span><span class="role" data-i18n="l2_r">सचिव<small>Secretary</small></span></div></div>
+      <div class="quote-card"><div class="qm">“</div><p class="q" data-i18n="l3_q">सतत व समावेशी नगर नियोजन ही भरतपुर के भविष्य की आधारशिला है।</p><div class="qmeta"><span class="avatar">न</span><span class="role" data-i18n="l3_r">नगर नियोजक<small>Town Planner</small></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section">
+  <div class="wrap">
+    <div class="head reveal" style="margin-bottom:44px">
+      <span class="eyebrow" data-i18n="faq_eyebrow">सहायता</span>
+      <h2 class="display" data-i18n="faq_head">अक्सर पूछे जाने वाले प्रश्न</h2>
+    </div>
+    <div class="faq reveal">
+      <div class="faq-item open">
+        <button class="faq-q"><span data-i18n="faq1_q">प्लॉट आवंटन हेतु आवेदन कैसे करें?</span> <span class="pm"></span></button>
+        <div class="faq-a"><p data-i18n="faq1_a">SSO राजस्थान पोर्टल से लॉगिन कर "प्लॉट हेतु आवेदन" सेक्शन में जाकर सक्रिय योजना चुनें व प्रपत्र भरें।</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span data-i18n="faq2_q">आवेदन की स्थिति कहाँ देखें?</span> <span class="pm"></span></button>
+        <div class="faq-a"><p data-i18n="faq2_a">होमपेज पर "आवेदन की स्थिति" विकल्प चुनकर आवेदन क्रमांक दर्ज करें।</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span data-i18n="faq3_q">शिकायत दर्ज करने की प्रक्रिया क्या है?</span> <span class="pm"></span></button>
+        <div class="faq-a"><p data-i18n="faq3_a">"सिटीजन कॉर्नर" मेन्यू में शिकायत निवारण लिंक उपलब्ध है, वहाँ से ऑनलाइन शिकायत दर्ज की जा सकती है।</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONNECT BAND ===== -->
+<section class="connect" aria-label="मोबाइल ऐप">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" data-i18n="app_eyebrow">मोबाइल पर</span>
+      <h2 style="margin-top:16px" data-i18n="app_h">राजस्थान संपर्क ऐप से जुड़े रहें</h2>
+      <p data-i18n="app_p">नीलामी, आवंटन व सूचनाओं की जानकारी सीधे अपने मोबाइल पर प्राप्त करें।</p>
+    </div>
+    <div class="qr"><svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#FBF6EC"/><rect x="8" y="8" width="22" height="22" fill="#3A2416"/><rect x="50" y="8" width="22" height="22" fill="#3A2416"/><rect x="8" y="50" width="22" height="22" fill="#3A2416"/><rect x="36" y="36" width="8" height="8" fill="#3A2416"/><rect x="50" y="50" width="8" height="8" fill="#3A2416"/><rect x="62" y="62" width="8" height="8" fill="#3A2416"/></svg></div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="head reveal" style="margin-bottom:44px">
+      <span class="eyebrow" data-i18n="con_eyebrow">संपर्क</span>
+      <h2 class="display" data-i18n="con_head">विभागवार संपर्क सूची</h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-card"><h4 data-i18n="c1_h">भूमि व आवंटन शाखा</h4><div class="ci">landbranch@bharatpur.rajasthan.gov.in<br>0564-XXX-XXXX</div></div>
+      <div class="contact-card"><h4 data-i18n="c2_h">नगर नियोजन शाखा</h4><div class="ci">townplanning@bharatpur.rajasthan.gov.in<br>0564-XXX-XXXX</div></div>
+      <div class="contact-card"><h4 data-i18n="c3_h">लेखा शाखा</h4><div class="ci">accounts@bharatpur.rajasthan.gov.in<br>0564-XXX-XXXX</div></div>
+      <div class="contact-card"><h4 data-i18n="c4_h">जन शिकायत प्रकोष्ठ</h4><div class="ci">grievance@bharatpur.rajasthan.gov.in<br>0564-XXX-XXXX</div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap foot-main">
+    <div>
+      <div class="foot-brand">
+        <svg class="emblem" viewBox="0 0 60 60" fill="none" aria-hidden="true"><path d="M30 3 C16 3 5 14 5 30 C5 44 16 55 30 57 C44 55 55 44 55 30 C55 14 44 3 30 3 Z" fill="rgba(245,238,225,.06)" stroke="#B98A34" stroke-width="1.5"/><path d="M30 12 Q22 12 22 22 L22 40 L38 40 L38 22 Q38 12 30 12 Z" fill="none" stroke="#B98A34" stroke-width="1.4"/><circle cx="30" cy="19" r="3" fill="#2E7A66"/></svg>
+        <div><h3>भरतपुर विकास प्राधिकरण</h3><div class="en">Bharatpur Development Authority</div></div>
+      </div>
+      <p class="foot-desc" data-i18n="foot_desc">राजस्थान सरकार की शहरी विकास इकाई — भूमि नियोजन, अवसंरचना व नागरिक सेवाओं हेतु उत्तरदायी।</p>
+      <div class="nodal"><b>श्री आशीष कुमार</b><br><span data-i18n="nodal_role">नोडल अधिकारी — प्रोग्रामर</span><br><a href="mailto:bdabharatpur@rajasthan.gov.in">bdabharatpur@rajasthan.gov.in</a></div>
+      <div class="social"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="X">✕</a><a href="#" aria-label="YouTube">▶</a></div>
+    </div>
+    <div>
+      <h4 data-i18n="foot_h1">नागरिक सेवाएं</h4>
+      <ul>
+        <li><a href="#" data-i18n="t1_t">प्लॉट हेतु आवेदन</a></li>
+        <li><a href="#" data-i18n="t2_t">आवेदन की स्थिति</a></li>
+        <li><a href="#" data-i18n="t3_t">बकाया राशि</a></li>
+        <li><a href="#" data-i18n="t4_t">शिकायत / RTI</a></li>
+        <li><a href="#" data-i18n="foot_rti">RTI आवेदन</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="foot_h2">विभाग</h4>
+      <ul>
+        <li><a href="#" data-i18n="nav_plan">नगर नियोजन</a></li>
+        <li><a href="#" data-i18n="nav_land">भूमि का बैंक</a></li>
+        <li><a href="#" data-i18n="foot_auction">ई-नीलामी</a></li>
+        <li><a href="#" data-i18n="t5_t">मास्टर प्लान</a></li>
+        <li><a href="#" data-i18n="nav_docs">दस्तावेज़</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="foot_h3">संबंधित पोर्टल</h4>
+      <ul>
+        <li><a href="#" data-i18n="fp1">राजस्थान संपर्क</a></li>
+        <li><a href="#" data-i18n="fp2">जयपुर विकास प्राधिकरण</a></li>
+        <li><a href="#" data-i18n="fp3">RERA राजस्थान</a></li>
+        <li><a href="#" data-i18n="fp4">ई-प्रोक्योरमेंट पोर्टल</a></li>
+        <li><a href="#" data-i18n="fp5">जन सूचना पोर्टल</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="wrap">
+      <span><span data-i18n="copyright">© भरतपुर विकास प्राधिकरण, राजस्थान सरकार</span> &nbsp;·&nbsp; <span class="gigw"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2E7A66" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="gigw">GIGW अनुपालक</span></span></span>
+      <span><span data-i18n="visitors">आगंतुक</span>: <span class="visitor">0084215</span> &nbsp;·&nbsp; <span data-i18n="last_upd">अंतिम अपडेट: 30 जून 2026</span></span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="ऊपर जाएं"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<!-- search overlay -->
+<div class="search-ov" id="searchOv" role="dialog" aria-modal="true" aria-label="साइट खोज">
+  <div class="search-box">
+    <input type="search" id="searchInput" data-i18n-ph="search_ph" placeholder="योजना, कॉलोनी या सेवा खोजें…" aria-label="खोजें">
+    <button class="go" id="searchGo" aria-label="खोजें"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+  </div>
+</div>
+
+<script>
+const i18n = {
+  skip:{hi:"मुख्य सामग्री पर जाएं",en:"Skip to main content"},
+  util_gov:{hi:"भारत सरकार &nbsp;·&nbsp; राजस्थान सरकार",en:"Govt. of India &nbsp;·&nbsp; Govt. of Rajasthan"},
+  sr_access:{hi:"स्क्रीन रीडर",en:"Screen Reader"},
+  mast_sub:{hi:"नगरीय विकास एवं आवासन विभाग · राजस्थान",en:"Urban Development & Housing Dept. · Rajasthan"},
+  sso:{hi:"SSO लॉगिन",en:"SSO Login"},
+  menu:{hi:"मेन्यू",en:"Menu"},
+  nav_home:{hi:"होम",en:"Home"},nav_about:{hi:"हमारे बारे में",en:"About"},nav_land:{hi:"भूमि का बैंक",en:"Land Bank"},nav_plan:{hi:"नगर नियोजन",en:"Town Planning"},nav_docs:{hi:"दस्तावेज़",en:"Documents"},nav_citizen:{hi:"सिटीजन कॉर्नर",en:"Citizen Corner"},nav_media:{hi:"मीडिया गैलरी",en:"Media Gallery"},nav_contact:{hi:"संपर्क",en:"Contact"},
+  hero_tag:{hi:"केवलादेव घना · यूनेस्को विश्व धरोहर",en:"Keoladeo Ghana · UNESCO World Heritage"},
+  hero_h:{hi:"विरासत की नगरी में,<br>नियोजित कल का निर्माण।",en:"In a city of heritage,<br>we are building a planned tomorrow."},
+  hero_p:{hi:"भूमि आवंटन, नगर नियोजन और शहरी अधोसंरचना की सेवाएँ अब सहज और ऑनलाइन। एक अजेय किला, एक आर्द्रभूमि, और एक ऐसा नगर जिसे हम मिलकर गढ़ रहे हैं।",en:"Land allotment, town planning and urban infrastructure services — now seamless and online. An unconquered fort, a wetland, and a city we are shaping together."},
+  hero_cta1:{hi:"सेवाएँ देखें",en:"Explore Services"},hero_cta2:{hi:"नवीनतम सूचनाएं",en:"Latest Notices"},
+  hero_cap_b:{hi:"केवलादेव घना",en:"Keoladeo Ghana"},hero_cap:{hi:"राजहंसों की नगरी · विश्व धरोहर स्थल",en:"Flamingo haven · World Heritage Site"},
+  about_eyebrow:{hi:"प्राधिकरण के बारे में",en:"About the Authority"},
+  about_statement:{hi:"एक अजेय किला, एक <span class='italic'>यूनेस्को आर्द्रभूमि</span>, और एक नगर — हम सबका।",en:"An unconquered fort, a <span class='italic'>UNESCO wetland</span>, and a city — all of ours."},
+  about_body:{hi:"भरतपुर विकास प्राधिकरण नगर के नियोजित विस्तार, भूमि आवंटन एवं शहरी अधोसंरचना के लिए उत्तरदायी है — पारदर्शिता, विरासत के सम्मान और नागरिक-केंद्रित सेवाओं के साथ। हमारा प्रयास है कि हर सेवा नागरिक की पहुँच में, सरल और सम्मानजनक हो।",en:"The Bharatpur Development Authority is responsible for the city's planned expansion, land allotment and urban infrastructure — with transparency, respect for heritage and citizen-first services. Our aim: every service within reach, simple and dignified."},
+  stat1:{hi:"केवलादेव में पक्षी प्रजातियाँ",en:"Bird species at Keoladeo"},stat2:{hi:"यूनेस्को विश्व धरोहर घोषित",en:"UNESCO World Heritage since"},stat3:{hi:"विकसित व नियोजित कॉलोनियाँ",en:"Colonies developed & planned"},stat4:{hi:"ऑनलाइन नागरिक सेवाएँ",en:"Online citizen services"},
+  svc_eyebrow:{hi:"नागरिक सेवाएँ",en:"Citizen Services"},svc_head:{hi:"जो चाहिए, सीधे यहाँ से",en:"Whatever you need, right here"},svc_sub:{hi:"भूखंड आवेदन से भुगतान और शिकायत तक — सर्वाधिक उपयोग की जाने वाली सेवाएँ एक स्थान पर।",en:"From plot applications to payments and grievances — the most-used services, all in one place."},
+  t1_t:{hi:"प्लॉट हेतु आवेदन",en:"Apply for a Plot"},t1_d:{hi:"आवासीय व व्यावसायिक भूखंड योजनाएं",en:"Residential & commercial plot schemes"},t1_l:{hi:"आवेदन करें",en:"Apply"},
+  t2_t:{hi:"आवेदन की स्थिति",en:"Application Status"},t2_d:{hi:"क्रमांक से आवेदन की प्रगति जाँचें",en:"Track progress by reference number"},t2_l:{hi:"जाँचें",en:"Track"},
+  t3_t:{hi:"बकाया राशि",en:"Dues & Payment"},t3_d:{hi:"किस्त व शुल्क का ऑनलाइन भुगतान",en:"Pay instalments & fees online"},t3_l:{hi:"भुगतान करें",en:"Pay"},
+  t4_t:{hi:"शिकायत / RTI",en:"Grievance / RTI"},t4_d:{hi:"निवारण एवं सूचना का अधिकार",en:"Redressal & Right to Information"},t4_l:{hi:"दर्ज करें",en:"File"},
+  t5_t:{hi:"मास्टर प्लान",en:"Master Plan"},t5_d:{hi:"क्षेत्रवार नगरीय योजनाएं देखें",en:"View area-wise urban plans"},t5_l:{hi:"देखें",en:"View"},
+  t6_t:{hi:"फॉर्म डाउनलोड",en:"Download Forms"},t6_d:{hi:"आवश्यक प्रपत्र व प्रारूप",en:"Required forms & formats"},t6_l:{hi:"डाउनलोड",en:"Download"},
+  auc_badge:{hi:"सक्रिय बोली",en:"Live Bidding"},auc_title:{hi:"व्यावसायिक भूखंड — सेक्टर 9, भरतपुर",en:"Commercial Plots — Sector 9, Bharatpur"},
+  auc_desc:{hi:"क्षेत्रफल 450 वर्ग गज तक के व्यावसायिक भूखंडों हेतु ऑनलाइन ई-नीलामी आमंत्रित। पंजीकरण व बोली पूर्णतः ऑनलाइन।",en:"Online e-auction invited for commercial plots up to 450 sq. yards. Registration and bidding fully online."},
+  auc_m1:{hi:"अंतिम तिथि",en:"Last Date"},auc_m2:{hi:"भूखंड संख्या",en:"No. of Plots"},auc_m3:{hi:"पंजीकरण",en:"Registration"},auc_online:{hi:"ऑनलाइन",en:"Online"},auc_cta:{hi:"नीलामी विवरण देखें",en:"View Auction Details"},
+  not_eyebrow:{hi:"पारदर्शिता",en:"Transparency"},not_head:{hi:"सूचनाएं व अपडेट",en:"Notices & Updates"},all_notices:{hi:"सभी सूचनाएं →",en:"All notices →"},
+  tab_press:{hi:"प्रेस विज्ञप्ति",en:"Press Releases"},tab_doc:{hi:"सरकारी दस्तावेज़",en:"Documents"},tab_tender:{hi:"टेंडर",en:"Tenders"},tab_update:{hi:"विभागीय अपडेट",en:"Dept. Updates"},
+  m_jun:{hi:"जून",en:"Jun"},
+  tg_committee:{hi:"समिति",en:"Committee"},tg_camp:{hi:"शिविर",en:"Camp"},tg_colony:{hi:"कॉलोनी",en:"Colony"},tg_tender:{hi:"निविदा",en:"Tender"},tg_rule:{hi:"नियम",en:"Rule"},tg_plan:{hi:"मास्टर प्लान",en:"Master Plan"},tg_appt:{hi:"नियुक्ति",en:"Appointment"},
+  n1:{hi:"मंत्रिमंडलीय उप-समिति की बैठक — भूमि आवंटन प्रकरणों की विस्तृत समीक्षा",en:"Cabinet sub-committee meeting — detailed review of land allotment cases"},
+  n2:{hi:"पाली में योगमय सुबह — कैबिनेट मंत्री व जिला प्रभारी मंत्री शामिल हुए",en:"A yoga-filled morning in Pali — Cabinet Minister & District In-charge participated"},
+  n3:{hi:"मुख्य सचिव ने किया \"शहरी सेवा शिविर-2026\" का अवलोकन",en:"Chief Secretary reviews \"Urban Service Camp 2026\""},
+  n4:{hi:"Girish Vihar Colony — आवंटन सूची प्रकाशित",en:"Girish Vihar Colony — allotment list published"},
+  n5:{hi:"Mahaveer Nagar Colony — दस्तावेज़ अपलोड",en:"Mahaveer Nagar Colony — documents uploaded"},
+  n6:{hi:"Vishnu Nagar Phase-2 — खसरा विवरण",en:"Vishnu Nagar Phase-2 — khasra details"},
+  n7:{hi:"Works 01 to 02 — निर्माण कार्य हेतु निविदा आमंत्रण",en:"Works 01 to 02 — tender invited for construction works"},
+  n8:{hi:"Works 01 — सड़क व जल निकासी कार्य",en:"Works 01 — road and drainage works"},
+  n9:{hi:"Works 01 — विद्युतीकरण कार्य निविदा",en:"Works 01 — electrification works tender"},
+  n10:{hi:"कृषि भूमि के गैर-कृषिक प्रयोजन हेतु पट्टा विलेख जारी करने बाबत्",en:"Regarding lease deeds for non-agricultural use of agricultural land"},
+  n11:{hi:"रूपवास के नगरीय क्षेत्र का प्लान 2041 (प्रारूप) — आपत्ति व सुझाव आमंत्रित",en:"Draft Plan 2041 for Rupwas urban area — objections & suggestions invited"},
+  n12:{hi:"डेगाना सिविक सर्वे व मास्टर प्लान 2041 हेतु निर्धारण",en:"Deegana civic survey & Master Plan 2041 assignment"},
+  her_eyebrow:{hi:"भरतपुर की विरासत",en:"Bharatpur's Heritage"},her_head:{hi:"लोहागढ़ से केवलादेव तक",en:"From Lohagarh to Keoladeo"},
+  her_sub:{hi:"एक अजेय किला, एक यूनेस्को आर्द्रभूमि और शाही महलों की धरोहर — भरतपुर की आत्मा को एक साथ समेटे हुए।",en:"An unconquered fort, a UNESCO wetland and royal palaces — together, the soul of Bharatpur."},
+  her1_k:{hi:"विरासत",en:"Heritage"},her1_t:{hi:"लोहागढ़ किला",en:"Lohagarh Fort"},her2_k:{hi:"पक्षी विहार",en:"Bird Sanctuary"},her2_t:{hi:"केवलादेव घना",en:"Keoladeo Ghana"},her3_k:{hi:"महल",en:"Palace"},her3_t:{hi:"भरतपुर महल व संग्रहालय",en:"Bharatpur Palace & Museum"},
+  gal_eyebrow:{hi:"गैलरी",en:"Gallery"},gal_head:{hi:"झलकियाँ व आयोजन",en:"Glimpses & Events"},gal_link:{hi:"पूरी गैलरी →",en:"Full gallery →"},
+  g1:{hi:"केवलादेव घना राष्ट्रीय उद्यान",en:"Keoladeo Ghana National Park"},g2:{hi:"लोहागढ़ किला",en:"Lohagarh Fort"},g3:{hi:"संध्याकालीन दृश्य",en:"Dusk View"},g4:{hi:"भरतपुर महल व संग्रहालय",en:"Bharatpur Palace & Museum"},g5:{hi:"किले की स्थापत्य कला",en:"Fort Architecture"},
+  tl_eyebrow:{hi:"कैसे आवेदन करें",en:"How to Apply"},tl_head:{hi:"आवेदन से आवंटन तक",en:"From Application to Allotment"},
+  tl1_h:{hi:"पंजीकरण व आवेदन",en:"Register & Apply"},tl1_p:{hi:"SSO लॉगिन कर योजना चुनें व प्रपत्र भरें",en:"Log in via SSO, pick a scheme, fill the form"},
+  tl2_h:{hi:"दस्तावेज़ सत्यापन",en:"Verification"},tl2_p:{hi:"प्राधिकरण द्वारा दस्तावेज़ों की जाँच",en:"Documents verified by the Authority"},
+  tl3_h:{hi:"भुगतान",en:"Payment"},tl3_p:{hi:"निर्धारित राशि का ऑनलाइन भुगतान",en:"Pay the prescribed amount online"},
+  tl4_h:{hi:"आवंटन पत्र",en:"Allotment Letter"},tl4_p:{hi:"स्वीकृति उपरांत डिजिटल आवंटन पत्र",en:"Digital allotment letter after approval"},
+  doc_eyebrow:{hi:"नगर नियोजन",en:"Town Planning"},doc_head:{hi:"मास्टर प्लान व डाउनलोड",en:"Master Plans & Downloads"},doc_more:{hi:"सभी दस्तावेज़ →",en:"All documents →"},
+  d1_h:{hi:"भरतपुर मास्टर प्लान 2041",en:"Bharatpur Master Plan 2041"},d2_h:{hi:"रूपवास नगरीय प्लान (प्रारूप)",en:"Rupwas Urban Plan (Draft)"},d3_h:{hi:"भूमि उपयोग दिशा-निर्देश",en:"Land Use Guidelines"},dl:{hi:"डाउनलोड",en:"Download"},
+  lead_eyebrow:{hi:"नेतृत्व का संदेश",en:"Leadership Message"},lead_head:{hi:"प्राधिकरण की प्रतिबद्धता",en:"The Authority's Commitment"},
+  l1_q:{hi:"नागरिकों तक पारदर्शी व त्वरित सेवाएं पहुँचाना हमारी प्राथमिकता है।",en:"Delivering transparent and prompt services to citizens is our top priority."},l1_r:{hi:"अध्यक्ष<small>Chairman</small>",en:"Chairman<small>अध्यक्ष</small>"},
+  l2_q:{hi:"डिजिटल माध्यम से भूमि आवंटन प्रक्रिया अब अधिक सरल व जवाबदेह बनी है।",en:"The land allotment process is now simpler and more accountable through digital means."},l2_r:{hi:"सचिव<small>Secretary</small>",en:"Secretary<small>सचिव</small>"},
+  l3_q:{hi:"सतत व समावेशी नगर नियोजन ही भरतपुर के भविष्य की आधारशिला है।",en:"Sustainable, inclusive town planning is the cornerstone of Bharatpur's future."},l3_r:{hi:"नगर नियोजक<small>Town Planner</small>",en:"Town Planner<small>नगर नियोजक</small>"},
+  faq_eyebrow:{hi:"सहायता",en:"Help"},faq_head:{hi:"अक्सर पूछे जाने वाले प्रश्न",en:"Frequently Asked Questions"},
+  faq1_q:{hi:"प्लॉट आवंटन हेतु आवेदन कैसे करें?",en:"How do I apply for plot allotment?"},faq1_a:{hi:"SSO राजस्थान पोर्टल से लॉगिन कर \"प्लॉट हेतु आवेदन\" सेक्शन में जाकर सक्रिय योजना चुनें व प्रपत्र भरें।",en:"Log in via the SSO Rajasthan portal, go to \"Apply for a Plot\", choose an active scheme and fill the form."},
+  faq2_q:{hi:"आवेदन की स्थिति कहाँ देखें?",en:"Where can I check my application status?"},faq2_a:{hi:"होमपेज पर \"आवेदन की स्थिति\" विकल्प चुनकर आवेदन क्रमांक दर्ज करें।",en:"Select \"Application Status\" on the homepage and enter your application reference number."},
+  faq3_q:{hi:"शिकायत दर्ज करने की प्रक्रिया क्या है?",en:"What is the process to file a grievance?"},faq3_a:{hi:"\"सिटीजन कॉर्नर\" मेन्यू में शिकायत निवारण लिंक उपलब्ध है, वहाँ से ऑनलाइन शिकायत दर्ज की जा सकती है।",en:"The grievance redressal link is under \"Citizen Corner\", where you can file a complaint online."},
+  app_eyebrow:{hi:"मोबाइल पर",en:"On Mobile"},app_h:{hi:"राजस्थान संपर्क ऐप से जुड़े रहें",en:"Stay connected with the Raj Sampark App"},app_p:{hi:"नीलामी, आवंटन व सूचनाओं की जानकारी सीधे अपने मोबाइल पर प्राप्त करें।",en:"Get auction, allotment and notice updates straight on your phone."},
+  con_eyebrow:{hi:"संपर्क",en:"Contact"},con_head:{hi:"विभागवार संपर्क सूची",en:"Department-wise Contacts"},
+  c1_h:{hi:"भूमि व आवंटन शाखा",en:"Land & Allotment Branch"},c2_h:{hi:"नगर नियोजन शाखा",en:"Town Planning Branch"},c3_h:{hi:"लेखा शाखा",en:"Accounts Branch"},c4_h:{hi:"जन शिकायत प्रकोष्ठ",en:"Public Grievance Cell"},
+  search_ph:{hi:"योजना, कॉलोनी या सेवा खोजें…",en:"Search scheme, colony or service…"},
+  foot_desc:{hi:"राजस्थान सरकार की शहरी विकास इकाई — भूमि नियोजन, अवसंरचना व नागरिक सेवाओं हेतु उत्तरदायी।",en:"An urban development body of the Govt. of Rajasthan — for land planning, infrastructure and citizen services."},
+  nodal_role:{hi:"नोडल अधिकारी — प्रोग्रामर",en:"Nodal Officer — Programmer"},
+  foot_h1:{hi:"नागरिक सेवाएं",en:"Citizen Services"},foot_rti:{hi:"RTI आवेदन",en:"RTI Application"},foot_h2:{hi:"विभाग",en:"Departments"},foot_auction:{hi:"ई-नीलामी",en:"E-Auction"},foot_h3:{hi:"संबंधित पोर्टल",en:"Related Portals"},
+  fp1:{hi:"राजस्थान संपर्क",en:"Rajasthan Sampark"},fp2:{hi:"जयपुर विकास प्राधिकरण",en:"Jaipur Development Authority"},fp3:{hi:"RERA राजस्थान",en:"RERA Rajasthan"},fp4:{hi:"ई-प्रोक्योरमेंट पोर्टल",en:"e-Procurement Portal"},fp5:{hi:"जन सूचना पोर्टल",en:"Jan Soochna Portal"},
+  copyright:{hi:"© भरतपुर विकास प्राधिकरण, राजस्थान सरकार",en:"© Bharatpur Development Authority, Govt. of Rajasthan"},
+  gigw:{hi:"GIGW अनुपालक",en:"GIGW Compliant"},visitors:{hi:"आगंतुक",en:"Visitors"},last_upd:{hi:"अंतिम अपडेट: 30 जून 2026",en:"Last updated: 30 Jun 2026"}
+};
+
+function applyLang(lang){
+  document.documentElement.lang = (lang==='en') ? 'en' : 'hi';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.getAttribute('data-i18n'); if(i18n[k]&&i18n[k][lang]!==undefined) el.innerHTML=i18n[k][lang]; });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ const k=el.getAttribute('data-i18n-ph'); if(i18n[k]&&i18n[k][lang]!==undefined) el.setAttribute('placeholder',i18n[k][lang]); });
+  document.querySelectorAll('.lang').forEach(b=> b.setAttribute('aria-pressed', b.dataset.lang===lang?'true':'false'));
+  try{ localStorage.setItem('bda3_lang',lang); }catch(e){}
+}
+document.querySelectorAll('.lang').forEach(b=> b.addEventListener('click',()=>applyLang(b.dataset.lang)));
+try{ const s=localStorage.getItem('bda3_lang'); if(s&&s!=='hi') applyLang(s); }catch(e){}
+
+// text size + high contrast
+(function(){
+  const L=['normal','lg','xl'];
+  function setFS(x){ if(x==='normal') document.body.removeAttribute('data-fs'); else document.body.setAttribute('data-fs',x); try{localStorage.setItem('bda3_fs',x);}catch(e){} }
+  function step(d){ const c=document.body.getAttribute('data-fs')||'normal'; setFS(L[Math.min(L.length-1,Math.max(0,L.indexOf(c)+d))]); }
+  fsPlus.onclick=()=>step(1); fsMinus.onclick=()=>step(-1); fsReset.onclick=()=>setFS('normal');
+  const hc=hcToggle; function setHC(on){ document.body.classList.toggle('hc',on); hc.setAttribute('aria-pressed',on?'true':'false'); try{localStorage.setItem('bda3_hc',on?'1':'0');}catch(e){} }
+  hc.onclick=()=>setHC(!document.body.classList.contains('hc'));
+  try{ const f=localStorage.getItem('bda3_fs'); if(f) setFS(f); if(localStorage.getItem('bda3_hc')==='1') setHC(true); }catch(e){}
+})();
+
+// tabs
+(function(){
+  const tabs=[...document.querySelectorAll('.tab-btn')], panels=[...document.querySelectorAll('.tab-panel')];
+  tabs.forEach(b=>{ b.setAttribute('role','tab'); b.setAttribute('aria-selected',b.classList.contains('active')?'true':'false'); });
+  function act(btn){ tabs.forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false');}); panels.forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active'); btn.setAttribute('aria-selected','true'); const p=document.querySelector('.tab-panel[data-panel="'+btn.dataset.tab+'"]'); if(p) p.classList.add('active'); }
+  tabs.forEach((b,i)=>{ b.addEventListener('click',()=>act(b));
+    b.addEventListener('keydown',e=>{ let x=null; if(e.key==='ArrowRight')x=(i+1)%tabs.length; else if(e.key==='ArrowLeft')x=(i-1+tabs.length)%tabs.length; if(x!=null){e.preventDefault();tabs[x].focus();act(tabs[x]);} }); });
+})();
+
+// faq
+document.querySelectorAll('.faq-q').forEach(q=>{ const it=q.parentElement;
+  q.setAttribute('aria-expanded', it.classList.contains('open')?'true':'false');
+  q.addEventListener('click',()=>{ const o=it.classList.toggle('open'); q.setAttribute('aria-expanded',o?'true':'false'); }); });
+
+// mobile nav
+navToggle.addEventListener('click',()=>{ const o=nav.classList.toggle('open'); navToggle.setAttribute('aria-expanded',o?'true':'false'); });
+
+// search overlay
+const sOv=document.getElementById('searchOv'), sIn=document.getElementById('searchInput');
+function openSearch(){ sOv.classList.add('open'); setTimeout(()=>sIn.focus(),60); }
+function closeSearch(){ sOv.classList.remove('open'); }
+document.getElementById('searchOpen').onclick=openSearch;
+sOv.addEventListener('click',e=>{ if(e.target===sOv) closeSearch(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSearch(); });
+
+// count-up
+function countUp(el){ const t=parseInt(el.dataset.count,10); if(isNaN(t))return; const dur=1400,t0=performance.now();
+  (function tick(now){ const p=Math.min((now-t0)/dur,1); el.textContent=Math.round(t*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(tick); })(performance.now()); }
+
+// reveal + counters
+const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); e.target.querySelectorAll('[data-count]').forEach(countUp); io.unobserve(e.target); } }); },{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// back to top
+window.addEventListener('scroll',()=> toTop.classList.toggle('show', window.scrollY>560), {passive:true});
+toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+// demo toast for placeholder links
+(function(){
+  function cl(){ const b=document.querySelector('.lang[aria-pressed="true"]'); return b?b.dataset.lang:'hi'; }
+  function msg(n){ const l=cl(); if(l==='en') return n?'"'+n+'" would open on the live portal. This is a design demo.':'This action would work on the live portal. This is a design demo.';
+    return n?'"'+n+'" वास्तविक पोर्टल पर उपलब्ध होगा। यह एक डिज़ाइन डेमो है।':'यह क्रिया वास्तविक पोर्टल पर कार्य करेगी। यह एक डिज़ाइन डेमो है।'; }
+  const t=document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); t.setAttribute('aria-live','polite');
+  t.innerHTML='<span class="ti"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg></span><span class="tmsg"></span><button class="tclose" aria-label="बंद करें">✕</button>';
+  document.body.appendChild(t); const tm=t.querySelector('.tmsg'); let timer;
+  function show(x){ tm.textContent=x; t.classList.add('show'); clearTimeout(timer); timer=setTimeout(()=>t.classList.remove('show'),4000); }
+  t.querySelector('.tclose').onclick=()=>{ t.classList.remove('show'); clearTimeout(timer); };
+  document.addEventListener('click',e=>{ const a=e.target.closest('a'); if(!a)return; const h=a.getAttribute('href');
+    if(h==='#'||h===''||h===null){ e.preventDefault();
+      if(a.classList.contains('lockup')||a.classList.contains('active')){ window.scrollTo({top:0,behavior:'smooth'}); return; }
+      let n=a.getAttribute('aria-label'); if(!n){ const x=a.querySelector('h3,h4,b,.n-title'); n=x?x.textContent:a.textContent; }
+      n=(n||'').replace(/[→↓←↑]/g,'').replace(/^\d+\s*/,'').trim(); if(n.length>44) n='';
+      show(msg(n)); } });
+  document.getElementById('searchGo').onclick=()=>{ closeSearch(); show(msg(cl()==='en'?'Search':'खोज')); };
+})();
+</script>
+</body>
+</html>
