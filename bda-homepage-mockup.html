@@ -92,6 +92,22 @@
   body.hc :focus-visible{ outline:3px solid #ffd23f; outline-offset:3px; }
   body.hc .notice-title, body.hc .frame-cap strong, body.hc .hero-title{ text-shadow:none; }
 
+  /* anchor jumps clear the fixed header */
+  [id]{ scroll-margin-top:118px; }
+
+  /* ===== Demo toast ===== */
+  .toast{ position:fixed; left:50%; bottom:28px; transform:translate(-50%,20px); z-index:2000;
+    display:flex; align-items:center; gap:13px; max-width:min(92vw,470px);
+    background:#1b140c; color:var(--text); border:1px solid var(--line-2); border-left:3px solid var(--gold);
+    border-radius:14px; padding:15px 16px 15px 18px; box-shadow:0 24px 54px -18px #000;
+    font-size:14px; line-height:1.45; opacity:0; visibility:hidden;
+    transition:opacity .3s var(--ease), transform .3s var(--ease); }
+  .toast.show{ opacity:1; visibility:visible; transform:translate(-50%,0); }
+  .toast .ti{ color:var(--gold); flex-shrink:0; }
+  .toast .tmsg{ flex:1; }
+  .toast .tclose{ background:none; border:none; color:var(--text-dim); font-size:16px; line-height:1; padding:4px; flex-shrink:0; }
+  .toast .tclose:hover{ color:var(--text); }
+
   /* ============ TOP BAR ============ */
   .topbar{ position:fixed; top:0; left:0; right:0; z-index:100; transition: background .4s var(--ease), backdrop-filter .4s var(--ease), box-shadow .4s var(--ease); }
   .topbar::before{ content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:1; transition:opacity .4s var(--ease);
@@ -1093,6 +1109,57 @@ const io = new IntersectionObserver((entries)=>{
   });
 }, { threshold: 0.14 });
 document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+// ===== Demo interactivity: no dead links =====
+(function(){
+  function currentLang(){
+    const b = document.querySelector('.lang-btn[aria-pressed="true"]');
+    return b ? b.dataset.lang : 'hi';
+  }
+  function msgFor(name){
+    const l = currentLang();
+    if(l==='en') return name ? '“'+name+'” would open on the live portal. This is a design demo.' : 'This action would work on the live portal. This is a design demo.';
+    if(l==='raj') return name ? '“'+name+'” साचै पोर्टल माथे मिलैलो। यो एक डिज़ाइन डेमो है।' : 'यो साचै पोर्टल माथे काम करैलो। यो एक डिज़ाइन डेमो है।';
+    return name ? '“'+name+'” वास्तविक पोर्टल पर उपलब्ध होगा। यह एक डिज़ाइन डेमो है।' : 'यह क्रिया वास्तविक पोर्टल पर कार्य करेगी। यह एक डिज़ाइन डेमो है।';
+  }
+  // build toast
+  const toast = document.createElement('div');
+  toast.className = 'toast'; toast.setAttribute('role','status'); toast.setAttribute('aria-live','polite');
+  toast.innerHTML = '<span class="ti"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg></span><span class="tmsg"></span><button class="tclose" aria-label="बंद करें">✕</button>';
+  document.body.appendChild(toast);
+  const msgEl = toast.querySelector('.tmsg');
+  let timer;
+  function showToast(text){
+    msgEl.textContent = text; toast.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(()=> toast.classList.remove('show'), 4000);
+  }
+  toast.querySelector('.tclose').addEventListener('click', ()=>{ toast.classList.remove('show'); clearTimeout(timer); });
+
+  // intercept placeholder links
+  document.addEventListener('click', (e)=>{
+    const a = e.target.closest('a');
+    if(!a) return;
+    const href = a.getAttribute('href');
+    if(href === '#' || href === '' || href === null){
+      e.preventDefault();
+      if(a.classList.contains('brand') || a.classList.contains('active')){
+        window.scrollTo({ top:0, behavior:'smooth' }); return;
+      }
+      let name = a.getAttribute('aria-label');
+      if(!name){ const h = a.querySelector('h3, h4, strong'); name = h ? h.textContent : a.textContent; }
+      name = (name || '').replace(/[→↓←↑]/g,'').replace(/^\d+\s*/,'').trim();
+      if(name.length > 44) name = '';
+      showToast(msgFor(name));
+    }
+  });
+
+  // search button
+  const searchBtn = document.querySelector('.search-btn');
+  if(searchBtn) searchBtn.addEventListener('click', ()=>{
+    const l = currentLang();
+    showToast(msgFor(l==='en' ? 'Search' : 'खोज'));
+  });
+})();
 </script>
 
 </body>
